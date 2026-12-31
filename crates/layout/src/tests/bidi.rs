@@ -328,7 +328,7 @@ fn caret_and_hit_agree_in_bidi_text() {
     for (s, rtl) in [
         ("سلام world ۱۲۳", true),
         ("Hello سلام دنیا end", false),
-        ("کتاب «WordCraft» (نسخه ۲)", true),
+        ("کتاب «MOGA Texto» (نسخه ۲)", true),
         (MIXED_HEBREW_AND_LATIN, true),
         (MIXED_HEBREW_AND_LATIN, false),
         (MIXED_HEBREW_AND_LATIN_DIGIT, true),
@@ -585,7 +585,7 @@ fn persian_text_in_a_latin_font_stays_in_one_fallback_face() {
 #[test]
 fn glyph_runs_carry_their_text_for_pdf_export() {
     crate::test_fonts();
-    let s = "سلام WordCraft می‌خواهم";
+    let s = "سلام MOGA Texto می‌خواهم";
     let d = doc_of(&[(s, true)]);
     let l = lay(&d);
     let lam_alef_ligature = arabic_face().is_some_and(|f| {

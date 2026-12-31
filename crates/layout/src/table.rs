@@ -1318,7 +1318,7 @@ struct EndMark<'a> {
 /// whether the cell drops it. A mark that shows something (a number, shading, a border) keeps
 /// its line.
 /// A table raised above text before it in the cell keeps the line in Word. One first in its
-/// cell counts as not raised: Word keeps it at the cell's top (WordCraft still draws it a
+/// cell counts as not raised: Word keeps it at the cell's top (MOGA Texto still draws it a
 /// little above).
 fn hide_end_mark_below_float(blocks: &Blocks, items: &mut [Placed], at: EndMark<'_>) -> bool {
     let EndMark { depth, last_top, areas } = at;

@@ -1,4 +1,4 @@
-//! Bounded conversion between craft-wordmodel and WordCraft's document model.
+//! Bounded conversion between craft-wordmodel and MOGA Texto's document model.
 
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -60,7 +60,7 @@ fn styles_to_shared(styles: &wordcraft_doc::styles::StyleSheet) -> Result<craft_
 }
 
 // ---------------------------------------------------------------------------
-// From Shared Model -> WordCraft Document
+// From Shared Model -> MOGA Texto Document
 // ---------------------------------------------------------------------------
 
 type GraphicCache = HashMap<usize, Arc<wordcraft_doc::graphic::Graphic>>;
@@ -140,11 +140,11 @@ fn object_value_from_shared(
     }
 }
 
-/// A group's members. The shared reader keeps a hyperlinked nested group whole; WordCraft's
+/// A group's members. The shared reader keeps a hyperlinked nested group whole; MOGA Texto's
 /// text box, layout and edit code looks one level deep, so lift its members into this group
 /// (their offsets composed, scaled from the nested group's child space), as the reader does for
 /// an unlinked one. The nested group's own link is dropped.
-// lean: nested groups are flattened until WordCraft supports them (follow-up issue).
+// lean: nested groups are flattened until MOGA Texto supports them (follow-up issue).
 fn group_children_from_shared(
     children: Vec<craft_wordmodel::para::GroupChild>,
     graphics: &mut GraphicCache,
@@ -296,7 +296,7 @@ pub fn from_shared_model(mut source: craft_wordmodel::Document) -> Result<wordcr
 }
 
 // ---------------------------------------------------------------------------
-// To Shared Model (from WordCraft Document)
+// To Shared Model (from MOGA Texto Document)
 // ---------------------------------------------------------------------------
 
 fn blocks_to_shared(source: &wordcraft_doc::Blocks) -> Result<craft_wordmodel::Blocks, DocxError> {
@@ -446,7 +446,7 @@ fn missing_pictures_to_shared(source: &wordcraft_doc::MissingPictures) -> Result
     Ok(target)
 }
 
-/// Converts a WordCraft document to the shared model for serialization.
+/// Converts a MOGA Texto document to the shared model for serialization.
 pub fn to_shared_model(source: &wordcraft_doc::Document) -> Result<craft_wordmodel::Document, DocxError> {
     let mut document = craft_wordmodel::Document::new();
     document.body = blocks_to_shared(&source.body)?;

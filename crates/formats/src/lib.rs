@@ -1,4 +1,4 @@
-//! WordCraft import/export for the "other" text formats: plain text, Markdown (CommonMark subset
+//! MOGA Texto import/export for the "other" text formats: plain text, Markdown (CommonMark subset
 //! plus GFM tables and strikethrough), HTML (and MHT web archives, read-only), RTF, OpenDocument
 //! Text and LaTeX — and, read-only, spreadsheet cells for mail-merge recipient lists ([`sheet`]:
 //! .xlsx/.xlsm/.xls/.ods).
@@ -92,7 +92,7 @@ pub(crate) fn to_shared(doc: &Document) -> Result<craft_wordmodel::Document, Str
     }
     let mut shared = wordcraft_docx::to_shared_model(doc).map_err(|e| e.to_string())?;
     // A document that names no default font resolves to UNNAMED_FONT (Times New Roman) in
-    // WordCraft (#10367); fill it before the shared writers fall back to craft_wordmodel's
+    // MOGA Texto (#10367); fill it before the shared writers fall back to craft_wordmodel's
     // BODY_FONT (Aptos) (#10452).
     if shared.styles.default_chr.font.is_none() {
         Arc::make_mut(&mut shared.styles).default_chr.font = Some(wordcraft_doc::styles::UNNAMED_FONT.to_string());

@@ -306,7 +306,7 @@ fn resources_read_without_a_uri_is_not_found() {
 }
 
 /// Difference 3 (accepted): the shared core serves `prompts/list` (empty) where the old server
-/// said "method not found"; WordCraft has no prompts, and `prompts/get` stays not found.
+/// said "method not found"; MOGA Texto has no prompts, and `prompts/get` stays not found.
 #[test]
 fn prompts_list_is_empty_and_prompts_get_is_not_found() {
     let mut new = Server::new(Box::new(Headless::default()));
@@ -349,7 +349,7 @@ fn batches_are_capped_at_a_thousand() {
 }
 
 /// Difference 5 (withdrawn, #6972): an argument the tool's schema does not list is ignored, as
-/// the old server did, so a client that sends one keeps working; WordCraft's schemas leave the
+/// the old server did, so a client that sends one keeps working; MOGA Texto's schemas leave the
 /// argument object open, and its server drops the keys they do not declare before the shared
 /// check. That check still refuses an argument the schema declares of another type before the
 /// tool runs. The shared default itself is unchanged and still refuses unknown keys.

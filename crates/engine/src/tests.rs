@@ -154,7 +154,7 @@ fn txt_save_writes_list_labels() {
 
 #[test]
 fn docx_lists_restart_at_a_section_break_only_when_flagged() {
-    // Generate both DOCX inputs here with WordCraft's writer. Each uses one list across two sections.
+    // Generate both DOCX inputs here with MOGA Texto's writer. Each uses one list across two sections.
     for restart in [true, false] {
         let mut doc = wordcraft_doc::Document::from_text("First\nSecond\nThird");
         let numbering = Arc::make_mut(&mut doc.numbering);
@@ -442,7 +442,7 @@ fn add_to_dictionary_takes_only_words_the_file_keeps() {
     wordcraft_proof::remove_word("zxqengtrimmed");
 }
 
-/// #5840: WordCraft supports choosing a freestanding custom.dic dictionary file (including
+/// #5840: MOGA Texto supports choosing a freestanding custom.dic dictionary file (including
 /// UTF-16LE with BOM as written by Microsoft Word), using it in conjunction with the main
 /// dictionary, and persisting additions back to it in the same encoding.
 #[test]
@@ -1992,7 +1992,7 @@ fn any_bold(s: &Session) -> bool {
 #[test]
 fn paste_from_another_program_does_not_bring_back_our_fragment() {
     // Review on #6225: when another program owns the clipboard, matching text must not make
-    // Paste put WordCraft's own formatted fragment back.
+    // Paste put MOGA Texto's own formatted fragment back.
     let mut s = s();
     run(&mut s, "document.setText", json!({"text": "Bold"}));
     run(&mut s, "select.all", json!({}));
@@ -3428,7 +3428,7 @@ fn paste_preserves_intentional_colors_and_checks_effective_destination_backgroun
 }
 
 /// RTF payloads and Paste Special (HTML/RTF) also normalise unreadable foreground colours, while
-/// dark document pages, dark text boxes, and WordCraft's own internal copy keep white text (#8207).
+/// dark document pages, dark text boxes, and MOGA Texto's own internal copy keep white text (#8207).
 #[test]
 fn rtf_paste_special_dark_destinations_and_internal_copy_contrast() {
     // RTF with white foreground and no background.
@@ -3559,7 +3559,7 @@ fn rtf_paste_special_dark_destinations_and_internal_copy_contrast() {
         assert!(ratio >= 4.5, "the pasted text is drawn {color:?} in the white text box: {ratio:.2}:1");
     }
 
-    // Pasting a dark HTML table into an unshaded WordCraft table keeps the copied cell's dark shading
+    // Pasting a dark HTML table into an unshaded MOGA Texto table keeps the copied cell's dark shading
     // (#10266), so its white text stays readable on the fill it lands on; Paste as Nested Table keeps both too.
     for cmd in ["edit.paste", "edit.pasteNestedTable"] {
         let mut s = self::s();
@@ -3584,7 +3584,7 @@ fn rtf_paste_special_dark_destinations_and_internal_copy_contrast() {
         assert_eq!(cell_para.props_of_char(0).color, Some(wordcraft_doc::TextColor::Rgb(wordcraft_doc::Rgb::WHITE)), "{cmd}");
     }
 
-    // WordCraft's own internal copy preserves intentionally white text.
+    // MOGA Texto's own internal copy preserves intentionally white text.
     let mut s = self::s();
     run(&mut s, "document.setText", json!({"text": "Mine"}));
     run(&mut s, "select.all", json!({}));
@@ -3713,7 +3713,7 @@ fn paste_contrast_edge_cases_match_layout_and_selection_deletion() {
 
     // 5a/5b. A pasted cell keeps the copied cell's shading (#10266), so contrast is judged against that fill,
     // not against the destination cell's old shading.
-    // 5a. White text in a black HTML cell pasted into a white WordCraft cell: the cell turns black and the text stays.
+    // 5a. White text in a black HTML cell pasted into a white MOGA Texto cell: the cell turns black and the text stays.
     let mut s = self::s();
     run(&mut s, "insert.table", json!({"rows": 1, "cols": 1}));
     s.doc.table_mut(wordcraft_doc::StoryRef::Body, &wordcraft_doc::Path::top(0)).unwrap().rows[0].cells[0].props.shading = Some(Rgb::WHITE);
@@ -3729,7 +3729,7 @@ fn paste_contrast_edge_cases_match_layout_and_selection_deletion() {
     assert_eq!(t.rows[0].cells[0].props.shading, Some(Rgb::BLACK), "pasted cell keeps the copied cell's shading");
     assert_eq!(t.rows[0].cells[0].blocks[0].as_para().unwrap().props_of_char(0).color, Some(TextColor::Rgb(Rgb::WHITE)));
 
-    // 5b. White text in a white HTML cell pasted into a black WordCraft cell: the cell turns white, so the text is cleared.
+    // 5b. White text in a white HTML cell pasted into a black MOGA Texto cell: the cell turns white, so the text is cleared.
     let mut s = self::s();
     run(&mut s, "insert.table", json!({"rows": 1, "cols": 1}));
     s.doc.table_mut(wordcraft_doc::StoryRef::Body, &wordcraft_doc::Path::top(0)).unwrap().rows[0].cells[0].props.shading = Some(Rgb::BLACK);
@@ -6592,7 +6592,7 @@ fn tracked_style_change_round_trips_through_docx() {
     let ch = st.chr_change.as_ref().expect("the change survives the round trip");
     assert_eq!(ch.old.bold, None, "the change keeps Heading 1 as it was");
     let rev = d.revisions.get(ch.rev as usize).expect("the revision is read back");
-    assert_eq!((rev.kind, rev.author.as_str()), (RevisionKind::Format, "WordCraft User"));
+    assert_eq!((rev.kind, rev.author.as_str()), (RevisionKind::Format, "MOGA Texto User"));
 
     // And the change is resolved on the reopened document.
     let mut r = Session::new(d);
@@ -7121,7 +7121,7 @@ fn set_author_refuses_blank_names_and_clamps_long_ones() {
     let mut s = s();
     for bad in [json!(null), json!({}), json!({"name": 5}), json!({"name": ""}), json!({"name": " \t\n "}), json!({"name": "\u{0}\u{7}"})] {
         assert!(s.run("file.setAuthor", &bad).is_err(), "{bad} should be refused");
-        assert_eq!(s.author, "WordCraft User", "a refused name leaves the author alone");
+        assert_eq!(s.author, "MOGA Texto User", "a refused name leaves the author alone");
     }
     run(&mut s, "file.setAuthor", json!({"name": "Ada\u{0}\u{1b} Lovelace"}));
     assert_eq!(s.author, "Ada Lovelace", "control characters can't reach the saved XML");
@@ -8123,7 +8123,7 @@ fn update_toc_clears_stale_field_result_for_docx_span() {
 }
 
 /// #877: computing a field's result clears `w:dirty` — the result is no longer stale, like
-/// Word's F9. A field WordCraft can't compute keeps the flag so Word refreshes it on open.
+/// Word's F9. A field MOGA Texto can't compute keeps the flag so Word refreshes it on open.
 #[test]
 fn update_fields_clears_dirty() {
     let mut s = s();
@@ -8155,7 +8155,7 @@ fn update_fields_clears_dirty() {
 
 /// #877/#878: an imported TOC field whose begin marker carries `w:dirty` (a generator wrote a
 /// placeholder result and asked Word to refresh it on open) keeps the flag through saves until
-/// WordCraft computes the entries: Update Table replaces the placeholder in place (#878) and
+/// MOGA Texto computes the entries: Update Table replaces the placeholder in place (#878) and
 /// clears the flag, like Word's F9. Undo brings the dirty imported field back.
 #[test]
 fn imported_dirty_toc_updates_in_place_and_clears() {
@@ -9566,7 +9566,7 @@ fn paste_content_prefers_external_html_when_rtf_matches_session_clipboard() {
     }
 }
 
-/// Pasting with no text payload or empty text but matching HTML and RTF uses WordCraft's session clipboard
+/// Pasting with no text payload or empty text but matching HTML and RTF uses MOGA Texto's session clipboard
 /// fragment, preserving custom text box parts (#5785, #5859).
 #[test]
 fn paste_content_uses_session_clipboard_when_html_and_rtf_match_without_text() {
@@ -9601,7 +9601,7 @@ fn paste_content_uses_session_clipboard_when_html_and_rtf_match_without_text() {
 }
 
 /// On macOS, arboard wraps HTML in `<html><head>…</head><body>…</body></html>`, so the
-/// round-tripped HTML never equals what WordCraft stored. The session clipboard must still be
+/// round-tripped HTML never equals what MOGA Texto stored. The session clipboard must still be
 /// recognised when RTF matches or HTML matches after unwrapping (#5859).
 #[test]
 fn paste_content_uses_session_clipboard_when_macos_wraps_html() {
@@ -9639,7 +9639,7 @@ fn paste_content_uses_session_clipboard_when_macos_wraps_html() {
     assert!(avail.contains(&"formatted"), "formatted format is available for pasteSpecial when HTML is wrapped on macOS");
 }
 
-/// Pasting external RTF when HTML matches WordCraft's session clipboard does not return the old
+/// Pasting external RTF when HTML matches MOGA Texto's session clipboard does not return the old
 /// session fragment with its custom parts (#5785, #5859).
 #[test]
 fn paste_content_does_not_use_session_clipboard_when_html_matches_but_rtf_differs() {
@@ -9656,7 +9656,7 @@ fn paste_content_does_not_use_session_clipboard_when_html_matches_but_rtf_differ
     }
 }
 
-/// Pasting external RTF when plain text matches WordCraft's session clipboard does not return the
+/// Pasting external RTF when plain text matches MOGA Texto's session clipboard does not return the
 /// old session fragment with its custom parts, even when privateClipboard is omitted (#5785, #5859).
 #[test]
 fn paste_content_does_not_use_session_clipboard_when_text_matches_but_rtf_differs() {
@@ -9677,7 +9677,7 @@ fn paste_content_does_not_use_session_clipboard_when_text_matches_but_rtf_differ
 }
 
 /// When another app copies different RTF (`privateClipboard: false`), plain text matching
-/// WordCraft's session clipboard does not return the old session fragment (#5785, #5859).
+/// MOGA Texto's session clipboard does not return the old session fragment (#5785, #5859).
 #[test]
 fn paste_content_does_not_use_session_clipboard_when_another_app_copied_rtf() {
     let mut s = s();
@@ -9882,7 +9882,7 @@ fn arrange_bounds_resizes_and_moves_objects() {
     assert_eq!(box_area(&mut s).rect, n);
 }
 
-/// A frame anchored to a page and moved in WordCraft is placed by its paragraph from then on: the
+/// A frame anchored to a page and moved in MOGA Texto is placed by its paragraph from then on: the
 /// file's page number goes, or the save would put it back. Only resized, it stays on that page.
 #[test]
 fn an_odt_frame_moved_from_its_page_loses_the_page_number() {
@@ -14016,7 +14016,7 @@ fn word_xml_and_web_pages_saved_as_doc_open_by_content() {
     }
 }
 
-/// #569: a playlist (.m3u / .m3u8) — or any file with an extension WordCraft doesn't know —
+/// #569: a playlist (.m3u / .m3u8) — or any file with an extension MOGA Texto doesn't know —
 /// opens as plain text with its encoding detected, like Word's text import; a binary file is a
 /// clean error, never garbage or a panic.
 #[test]
@@ -17809,7 +17809,7 @@ fn html_converted_to_docx_keeps_bold_headers_and_right_aligned_cells() {
 #[test]
 fn exported_page_images_draw_headers_at_full_strength() {
     // file.exportPng (and `wordcraft-cli render`) drew headers and footers dimmed, as the screen
-    // does while the body is edited; Word's exported pages and WordCraft's PDF don't.
+    // does while the body is edited; Word's exported pages and MOGA Texto's PDF don't.
     let mut s = s();
     run(&mut s, "text.insert", json!({"text": "Body"}));
     let mut hp = wordcraft_doc::Paragraph::with_text("HEADER", wordcraft_doc::props::CharProps { size: Some(28.0), ..Default::default() });
@@ -20495,7 +20495,7 @@ fn an_if_unchanged_save_leaves_a_file_another_program_changed() {
 }
 
 /// #9865: a template saved over the document's own file is the file now, so AutoSave goes on
-/// from it instead of taking WordCraft's own write for another program's.
+/// from it instead of taking MOGA Texto's own write for another program's.
 #[test]
 fn a_template_saved_over_the_own_file_keeps_autosave_going() {
     use serde_json::json;

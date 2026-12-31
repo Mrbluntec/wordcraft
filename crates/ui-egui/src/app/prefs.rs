@@ -168,7 +168,7 @@ impl WordApp {
         }
     }
 
-    /// Takes the lists that a save merged with another WordCraft process's changes
+    /// Takes the lists that a save merged with another MOGA Texto process's changes
     /// ([`craft::settings::SettingsStore::take_merged_change`]): those that [`Prefs`]' merge rule
     /// merges entry by entry, each as [`WordApp::apply_prefs`] takes it. Without them, the next save
     /// would write this process's lists over the merged ones and undo the other process's additions

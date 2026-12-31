@@ -1,4 +1,4 @@
-//! Headless WordCraft (`wordcraft-cli`). [`run`] is the whole program, so it can be tested in-process as well as
+//! Headless MOGA Texto (`wordcraft-cli`). [`run`] is the whole program, so it can be tested in-process as well as
 //! through the binary; `wordcraft-cli --help` lists the subcommands. The conventions are RFC-0018's: exit 0, 1 (a
 //! command failed) or 2 (a usage error), results on stdout, `error: <message>` on stderr.
 

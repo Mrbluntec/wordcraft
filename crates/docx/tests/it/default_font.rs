@@ -1,5 +1,5 @@
 //! A file that names no font anywhere (no `w:rFonts` in its runs, styles or document defaults)
-//! opens in Times New Roman, as in Word, not in the font WordCraft gives new documents (#10367).
+//! opens in Times New Roman, as in Word, not in the font MOGA Texto gives new documents (#10367).
 use wordcraft_doc::Document;
 use wordcraft_doc::props::CharProps;
 

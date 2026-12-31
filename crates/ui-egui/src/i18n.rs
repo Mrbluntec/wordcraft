@@ -66,7 +66,7 @@ pub fn catalogs() -> std::sync::Arc<I18n> {
 /// The `language` setting that follows the system.
 pub const AUTO: &str = "auto";
 
-/// One interface language WordCraft offers: what the app needs beyond the catalogs. Its name and
+/// One interface language MOGA Texto offers: what the app needs beyond the catalogs. Its name and
 /// translations come from craft-i18n.
 pub struct LangInfo {
     /// BCP 47 code, lowercase (`ja`, `zh-hans`). Also the `language` setting's value and the
@@ -75,11 +75,11 @@ pub struct LangInfo {
     /// Which CJK interface face comes first (Chinese text wants the Chinese face).
     pub prefer_hans: bool,
     /// The language (BCP 47) new blank documents are written in with this interface, for
-    /// languages WordCraft can proof; `None` keeps WordCraft's default, US English.
+    /// languages MOGA Texto can proof; `None` keeps MOGA Texto's default, US English.
     pub editing_lang: Option<&'static str>,
 }
 
-/// The languages WordCraft offers, when their catalogs are embedded. English first: it is the
+/// The languages MOGA Texto offers, when their catalogs are embedded. English first: it is the
 /// fallback and the source language.
 pub static LANGUAGES: [LangInfo; 36] = [
     LangInfo { code: "en", prefer_hans: false, editing_lang: None },
@@ -103,7 +103,7 @@ pub static LANGUAGES: [LangInfo; 36] = [
     // Serbian, Latin script; `sr-Latn-*` resolves here; a script is never
     // crossed, so Latin Serbian never shows Cyrillic.
     LangInfo { code: "sr-latn", prefer_hans: false, editing_lang: None },
-    // Polish; `pl`, `pl-PL` and `pl_PL.UTF-8` resolve here. WordCraft proofs Polish (spelling,
+    // Polish; `pl`, `pl-PL` and `pl_PL.UTF-8` resolve here. MOGA Texto proofs Polish (spelling,
     // grammar, hyphenation), so new documents are written in Polish with this interface.
     LangInfo { code: "pl", prefer_hans: false, editing_lang: Some("pl-PL") },
     LangInfo { code: "cs", prefer_hans: false, editing_lang: Some("cs-CZ") },
@@ -143,13 +143,13 @@ pub static LANGUAGES: [LangInfo; 36] = [
     // Bosnian, Latin script; `bs`, `bs-BA`, `bs_BA.UTF-8` and `bs-Latn-BA` resolve here. Cyrillic
     // Bosnian (`bs-Cyrl-*`) has no catalog, so it stays in English.
     LangInfo { code: "bs", prefer_hans: false, editing_lang: None },
-    // Hindi, Devanagari script; `hi`, `hi-IN` and `hi_IN.UTF-8` resolve here. WordCraft doesn't proof
+    // Hindi, Devanagari script; `hi`, `hi-IN` and `hi_IN.UTF-8` resolve here. MOGA Texto doesn't proof
     // Hindi yet, so it doesn't set the language of new documents.
     LangInfo { code: "hi", prefer_hans: false, editing_lang: None },
-    // Gujarati; `gu`, `gu-IN` and `gu_IN.UTF-8` resolve here. WordCraft proofs Gujarati text
+    // Gujarati; `gu`, `gu-IN` and `gu_IN.UTF-8` resolve here. MOGA Texto proofs Gujarati text
     // (spelling needs an installed `gu_IN` dictionary); the interface doesn't set the language of new documents.
     LangInfo { code: "gu", prefer_hans: false, editing_lang: None },
-    // Bengali, Bengali script; `bn`, `bn-IN`, `bn-BD` and `bn_IN.UTF-8` resolve here. WordCraft
+    // Bengali, Bengali script; `bn`, `bn-IN`, `bn-BD` and `bn_IN.UTF-8` resolve here. MOGA Texto
     // doesn't proof it or the Indian languages below yet, so none sets the language of new documents.
     LangInfo { code: "bn", prefer_hans: false, editing_lang: None },
     // Marathi, Devanagari script; `mr`, `mr-IN` and `mr_IN.UTF-8` resolve here.
@@ -293,7 +293,7 @@ pub fn normalize_pref(pref: &str) -> Option<&'static str> {
     Lang::from_code(pref).map(Lang::code)
 }
 
-/// Portuguese other than Brazil's (`pt`, `pt-PT`, `pt_AO.UTF-8`): WordCraft has no catalog for
+/// Portuguese other than Brazil's (`pt`, `pt-PT`, `pt_AO.UTF-8`): MOGA Texto has no catalog for
 /// it (the European vocabulary differs), so it stays English rather than falling to `pt-br` as the
 /// crate's matching would.
 fn non_brazilian_portuguese(tag: &str) -> bool {
@@ -311,7 +311,7 @@ pub fn lang_from_tag(tag: &str) -> Option<Lang> {
     I18N.match_tag(tag).and_then(|lang| Lang::from_code(I18N.code(lang)))
 }
 
-/// The first of the system's preferred languages WordCraft has, in the user's order: someone
+/// The first of the system's preferred languages MOGA Texto has, in the user's order: someone
 /// who prefers French, then Japanese, gets Japanese rather than English.
 pub fn first_supported<'a>(tags: impl IntoIterator<Item = &'a str>) -> Option<Lang> {
     tags.into_iter().find_map(lang_from_tag)
@@ -500,7 +500,7 @@ pub fn prefixed(prefix: &str, rest: &str) -> String {
     fmt(t(&format!("{prefix} {{action}}")), &[("action", t(rest))])
 }
 
-/// A test language whose WordCraft catalog is `source` (catalog format), so tests of lookup code
+/// A test language whose MOGA Texto catalog is `source` (catalog format), so tests of lookup code
 /// don't depend on the embedded catalogs' wording. `code` selects code-specific rules such as
 /// Turkish casing.
 #[cfg(test)]
@@ -512,7 +512,7 @@ pub(crate) fn fixture_lang(code: &'static str, source: &'static str) -> Lang {
     Lang { lang, catalogs: Some(i18n) }
 }
 
-/// Installs a Host over a one-locale catalog whose WordCraft rows are `source`, binds that
+/// Installs a Host over a one-locale catalog whose MOGA Texto rows are `source`, binds that
 /// language, and returns it. A fixture's language index belongs to its own `I18n`, so the Host
 /// the framework reads must be built over that same catalog.
 #[cfg(test)]
@@ -536,7 +536,7 @@ pub(crate) fn embedded_host(ctx: &egui::Context) {
 
 #[cfg(test)]
 fn install_test_host(ctx: &egui::Context, i18n: std::sync::Arc<I18n>, lang: craft::i18n::Lang) {
-    craft::host::Host::builder(craft::host::AppInfo { id: "wordcraft", name: "WordCraft", version: "0" }).i18n(i18n).lang(lang).install(ctx);
+    craft::host::Host::builder(craft::host::AppInfo { id: "wordcraft", name: "MOGA Texto", version: "0" }).i18n(i18n).lang(lang).install(ctx);
 }
 
 /// For a test that needs the embedded catalogs: `false`, with a note, when none were embedded

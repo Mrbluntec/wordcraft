@@ -279,7 +279,7 @@ fn recent_paths_inside_home_contract_and_expand() {
     }
 }
 
-/// Two WordCraft processes start on one profile whose recent list holds two documents in the home
+/// Two MOGA Texto processes start on one profile whose recent list holds two documents in the home
 /// folder. One opens a third; the other then takes a document off its list, which saves at once
 /// (#2716) and merges the third into the file. That process's next save keeps the third, and its
 /// list shows it once, with the full path, as it shows the documents it loaded (#8189).
@@ -305,7 +305,7 @@ fn removing_a_recent_document_keeps_the_one_another_process_opened() {
 }
 
 /// #2716: Clear Recent is final at once, also when its save merges in documents that another
-/// WordCraft process opened meanwhile: they come off too, so neither this process nor the file lists
+/// MOGA Texto process opened meanwhile: they come off too, so neither this process nor the file lists
 /// anything, and the count says how many different documents came off.
 #[test]
 fn clear_recent_also_takes_off_the_documents_another_process_opened() {
@@ -366,7 +366,7 @@ fn entry_lists(p: &Prefs) -> Vec<(&'static str, Vec<String>)> {
     ]
 }
 
-/// Two WordCraft processes on one profile, both started before either changed a list: the later
+/// Two MOGA Texto processes on one profile, both started before either changed a list: the later
 /// one's save merges the earlier one's entries into the file, and its next save keeps them, so both
 /// processes' entries stay in every list that merges entry by entry, and the later process shows the
 /// earlier one's.

@@ -1639,7 +1639,7 @@ fn ctrl_space_clears_formatting_on_windows() {
 }
 
 /// #11908: Find Next, Change Case and Word Count (on macOS Find Previous) run from their keys, not the steps of the
-/// framework's find bar, which has the same default keys and no place in WordCraft.
+/// framework's find bar, which has the same default keys and no place in MOGA Texto.
 #[test]
 fn find_next_change_case_and_word_count_run_from_their_keys() {
     use craft::host::target::Os;
@@ -1708,9 +1708,9 @@ fn alt_f7_and_alt_f8_run_from_the_page_and_move_a_dialog() {
     }
 }
 
-/// #11908: no key pressed on the page ends at a framework command that WordCraft doesn't have, or that takes the
-/// key from one of WordCraft's. The keymap holds every command set of the libraries that are linked in, ahead of the
-/// app's own commands and with scopes that are nearer to the page, so a new set can take a shortcut from WordCraft, or a
+/// #11908: no key pressed on the page ends at a framework command that MOGA Texto doesn't have, or that takes the
+/// key from one of MOGA Texto's. The keymap holds every command set of the libraries that are linked in, ahead of the
+/// app's own commands and with scopes that are nearer to the page, so a new set can take a shortcut from MOGA Texto, or a
 /// character that Option types on macOS.
 #[test]
 fn no_key_on_the_page_ends_at_a_command_wordcraft_lacks() {

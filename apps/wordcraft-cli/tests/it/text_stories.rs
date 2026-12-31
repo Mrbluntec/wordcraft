@@ -1,4 +1,4 @@
-//! The fixture is generated from WordCraft's own document model.
+//! The fixture is generated from MOGA Texto's own document model.
 use std::io::ErrorKind;
 use std::path::PathBuf;
 use std::process::Command;

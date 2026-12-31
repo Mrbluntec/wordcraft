@@ -2,7 +2,7 @@
 
 > **Last updated:** 2026-12-21 · Headless typing documents AutoCorrect defaults and how to opt out (#969). Earlier: Command-line scripts document where a successful command reports a warning (#8927). Earlier: `insert_table` uses the normal table style when the imported document lacks GridTable1Light (#7669). Earlier: turning agents off in File › Options › Agents applies even while an agent sends input; with the flag, roots given to `mcp` are for headless work only and calls to the window work in its agent folders, as before. Earlier: `mcp` without the flag needs both roots also for the window, and goes to the window only when they are its agent folders (shared rule 18, RFC-0015 §6); two setups with the CLI alone: agents in the open window (File › Options › Agents › Let AI agents use this window, then `wordcraft-cli mcp`), or headless (`wordcraft-cli mcp --headless` with both roots). Earlier: command `format.set`/`para.set`/`styles.modify`/table-style `para` params refuse unknown field names, and a `null` keeps the current value (#8350). Earlier: agents in the open window (#8415); `--connect` is deprecated. Earlier: `wordcraft-cli mcp` starts only with both `--automation-read-root` and `--automation-write-root` (#7124, shared rule 18). Earlier: a `tools/call` with an extra top-level argument the tool's schema does not list still runs, while declared arguments are checked as before (#6972). Earlier: The protocol core is the shared `craft-mcp-server` crate (#778); `click` and `key` list every argument they accept. Delivery review fixes for #2596: unknown outcomes are not replayed, including image exports to a path; invalid UTF-8 returns a parse error without stopping later requests.
 
-WordCraft speaks the [Model Context Protocol](https://modelcontextprotocol.io) over stdio, so
+MOGA Texto speaks the [Model Context Protocol](https://modelcontextprotocol.io) over stdio, so
 Claude and other agents can write and edit documents.
 
 ## Setup
@@ -18,26 +18,26 @@ doesn't put it on `PATH`). There are two ways to run it.
 
 ### In the open window
 
-Agents work in the WordCraft window you have open: you see the document change, and `screenshot`,
+Agents work in the MOGA Texto window you have open: you see the document change, and `screenshot`,
 `click`, `key` and `ui_inspect` work.
 
-1. In WordCraft, turn on **File › Options › Agents › Let AI agents use this window**. It is off
+1. In MOGA Texto, turn on **File › Options › Agents › Let AI agents use this window**. It is off
    until you turn it on (only your own click or key counts, never one an agent sends), and turning
    it off stops agents at once, with no restart, even while an agent keeps sending input. `mcp`
    looks at it when it starts: turned on after the agent tool started `mcp`, it takes effect once
    the agent tool restarts `mcp`.
 2. Register `mcp` with the window's agent folders as both roots (see the agent folders below; the
-   default is `Documents/ArtCraft/Agents/WordCraft`, which must exist: WordCraft makes it when
+   default is `Documents/ArtCraft/Agents/MOGA Texto`, which must exist: MOGA Texto makes it when
    agents are first let in):
 
    ```sh
-   /abs/path/target/release/wordcraft-cli mcp --automation-read-root ~/Documents/ArtCraft/Agents/WordCraft --automation-write-root ~/Documents/ArtCraft/Agents/WordCraft
+   /abs/path/target/release/wordcraft-cli mcp --automation-read-root ~/Documents/ArtCraft/Agents/MOGA Texto --automation-write-root ~/Documents/ArtCraft/Agents/MOGA Texto
    ```
 
    ```json
    {"mcpServers": {"wordcraft": {"command": "/abs/path/target/release/wordcraft-cli",
-     "args": ["mcp", "--automation-read-root", "/home/you/Documents/ArtCraft/Agents/WordCraft",
-              "--automation-write-root", "/home/you/Documents/ArtCraft/Agents/WordCraft"]}}}
+     "args": ["mcp", "--automation-read-root", "/home/you/Documents/ArtCraft/Agents/MOGA Texto",
+              "--automation-write-root", "/home/you/Documents/ArtCraft/Agents/MOGA Texto"]}}}
    ```
 
    `mcp` never starts without both roots (shared rule 18), and it sends calls to the window only
@@ -54,21 +54,21 @@ While agents may use the window:
   in the settings folder (`agent-control.token`), and publishes where in `agent-connection.json`
   there ([The agent link](control-protocol.md#the-agent-link)). File › Options › Agents shows the
   port agents connect on, or why they can't.
-- `wordcraft-cli mcp` reads that file before every tool call, so WordCraft may open, close or
+- `wordcraft-cli mcp` reads that file before every tool call, so MOGA Texto may open, close or
   change port while the agent tool stays connected, and the client configuration holds no port and
   no token. It signs in with the challenge handshake: the window proves it holds the token before
   anything derived from the token is sent.
 - What agents do in the window reads and writes only in the **agent folders**: by default
-  `Documents/ArtCraft/Agents/WordCraft` (made when first used), or `readRoot` and `writeRoot` in the
+  `Documents/ArtCraft/Agents/MOGA Texto` (made when first used), or `readRoot` and `writeRoot` in the
   `[integrations]` section of the settings file. That covers their commands, the screenshots they
   save, and the keys and clicks they send: an agent's Ctrl+S on a document saved elsewhere is
   refused, the person's own is not. The `agent_folders` tool tells an agent where they are. Agents
   can't change these settings.
-- While WordCraft is closed, a tool call starts the `wordcraft` app beside `wordcraft-cli` (build
-  both, `cargo build --release -p wordcraft -p wordcraft-cli`, or keep WordCraft open: the CLI
+- While MOGA Texto is closed, a tool call starts the `wordcraft` app beside `wordcraft-cli` (build
+  both, `cargo build --release -p wordcraft -p wordcraft-cli`, or keep MOGA Texto open: the CLI
   alone can't start it) and waits up to 45 s for it (`whenAppClosed` in
   the settings file: `launch`, the default; `headless`, a session without a window in the agent
-  folders; or `error`, the call fails and asks to open WordCraft). `--when-closed
+  folders; or `error`, the call fails and asks to open MOGA Texto). `--when-closed
   launch|headless|error` overrides it for one server. A session that went headless stays headless,
   so documents don't move under the agent. Folders given to `mcp` (both roots) replace the agent
   folders for its headless sessions; without the flag they are the agent folders anyway.
@@ -77,7 +77,7 @@ With the suite's `AI-MCP` flag (`ArtCraft/flags.toml`), ArtCraft Launcher › Se
 *Let AI agents use Craft apps* lets agents in instead of the checkbox, File › Options › Agents
 shows the folders and the closed-app choice, and plain `mcp` with no roots goes to the window.
 Given roots, calls still go to the window, carry no roots and work in its agent folders; the roots
-are for the headless sessions `mcp` falls back to while WordCraft is closed. A WordCraft Nightly window takes no agents.
+are for the headless sessions `mcp` falls back to while MOGA Texto is closed. A MOGA Texto Nightly window takes no agents.
 
 ### Headless
 
@@ -128,7 +128,7 @@ the backend, and the server continues with the next line instead of substituting
 in text or paths.
 
 The protocol core (framing, lifecycle, `tools/*`, `resources/*`) is the shared `craft-mcp-server`
-crate; WordCraft supplies the tools, resources and instructions. What that means for a client:
+crate; MOGA Texto supplies the tools, resources and instructions. What that means for a client:
 
 - A request line over 1 MiB gets `-32600` "request too large" and the server keeps serving.
 - A JSON-RPC batch holds at most 1000 messages; a larger one gets `-32600` "batch too large".
@@ -206,7 +206,7 @@ corrections for later commands. A new CLI invocation or headless server starts w
 
 ## Tracked changes by an agent
 
-Tracked changes and comments are recorded under the session's user name ("WordCraft User" by
+Tracked changes and comments are recorded under the session's user name ("MOGA Texto User" by
 default). Name the agent so reviewers can tell its edits from people's: start the headless server
 with `wordcraft-cli mcp --headless --automation-read-root DIR --automation-write-root DIR --author "Claude (copyedit)"`, or run
 `file.setAuthor {"name": "Claude (copyedit)"}`. Turn tracking on explicitly with
@@ -293,7 +293,7 @@ downloading on either: only the person's own click does; the app shows why inste
 
 Installing reads the pinned index of craft-i18n's language-packs-2 release (75 languages). For
 testing packs before they are released, set `CRAFT_LANGUAGE_PACK_INDEX` to another index (a URL or a path
-to an `index.json`) when starting WordCraft or `wordcraft-cli`. That index isn't pinned, so the
+to an `index.json`) when starting MOGA Texto or `wordcraft-cli`. That index isn't pinned, so the
 sha256 of each archive only matches what that index says: it catches a broken download, not a
 changed pack. `proof.packs` then returns `"index_override": "<url or path>"`, and the app shows the
 test source in File › Options › Language and on the bar's Install.

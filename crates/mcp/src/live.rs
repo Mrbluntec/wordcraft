@@ -1,4 +1,4 @@
-//! `wordcraft-cli mcp` without `--headless`: each tool call goes to the open WordCraft window while the person
+//! `wordcraft-cli mcp` without `--headless`: each tool call goes to the open MOGA Texto window while the person
 //! lets agents use it (File › Options › Agents › Let AI agents use this window; with the suite's
 //! `AI-MCP` flag, the ArtCraft Launcher's switch), found through the connection file its
 //! agent link publishes, and otherwise to a session without a window. The file is read again
@@ -6,12 +6,12 @@
 //! stays connected, and the client's configuration holds no port and no token.
 //!
 //! While agents may use the app but it is closed, the closed-app choice of File › Options › Agents
-//! (or `--when-closed`) decides: start WordCraft and wait for it, work without a window in the
+//! (or `--when-closed`) decides: start MOGA Texto and wait for it, work without a window in the
 //! agent folders, or answer with an error that asks to open it. A session that went headless stays
 //! headless, so documents don't move under the agent.
 //!
 //! The lookup is the framework's, shared by every Craft app (`craft::automation::agents::Live`);
-//! this module supplies WordCraft's parts: its saved agent settings, its window client
+//! this module supplies MOGA Texto's parts: its saved agent settings, its window client
 //! ([`Remote::window`], with the challenge handshake) and its headless session ([`Headless`],
 //! always confined to folders).
 
@@ -31,10 +31,10 @@ use crate::backend::{Backend, Remote};
 pub use craft::automation::agents::WhenAppClosed;
 pub use craft::control::agents::AgentFolders;
 
-/// The id the ArtCraft Launcher's app list names WordCraft by (its catalog id).
+/// The id the ArtCraft Launcher's app list names MOGA Texto by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "wordcraft";
 /// The app's name in messages and in its default agent folder.
-pub const APP_NAME: &str = "WordCraft";
+pub const APP_NAME: &str = "MOGA Texto";
 /// The desktop app's file name beside the CLI (without `.exe`).
 const APP_EXE: &str = "wordcraft";
 
@@ -89,13 +89,13 @@ pub fn agents_allowed_now(connect_agents: bool) -> bool {
     agents::agents_allowed(agents::mcp_flag(), agents::launcher_allows(LAUNCHER_APP_ID), connect_agents)
 }
 
-/// Where the person lets agents use WordCraft's window, for messages: the launcher's switch with the
+/// Where the person lets agents use MOGA Texto's window, for messages: the launcher's switch with the
 /// suite's `AI-MCP` flag, otherwise File › Options › Agents.
 pub fn how_to_let_agents_in() -> &'static str {
     if agents::mcp_flag() {
         "turn on AI agents in ArtCraft Launcher › Settings › AI agents"
     } else {
-        "turn on File › Options › Agents › Let AI agents use this window in WordCraft"
+        "turn on File › Options › Agents › Let AI agents use this window in MOGA Texto"
     }
 }
 
@@ -148,7 +148,7 @@ pub struct LiveConfig {
     /// Whether the person lets agents use the app now, given the saved `connect_agents`
     /// ([`agents_allowed_now`]); tests replace it.
     pub allowed: fn(bool) -> bool,
-    /// The folder agents use when the person chose none: `Documents/ArtCraft/Agents/WordCraft`;
+    /// The folder agents use when the person chose none: `Documents/ArtCraft/Agents/MOGA Texto`;
     /// tests replace it.
     pub default_folder: Option<PathBuf>,
     /// Whether calls to the window carry the roots ([`AGENT_ROOTS`]), so the window runs them only

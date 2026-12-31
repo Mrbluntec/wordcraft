@@ -491,7 +491,7 @@ fn a_header_band_as_tall_as_the_page_leaves_the_text_room() {
 fn latex_round_trip() {
     check_round_trip("tex", true);
     let tex = String::from_utf8(export("tex", &sample()).unwrap().unwrap()).unwrap();
-    assert!(tex.starts_with("% Written by WordCraft") && tex.contains("\\documentclass{article}"), "{tex}");
+    assert!(tex.starts_with("% Written by MOGA Texto") && tex.contains("\\documentclass{article}"), "{tex}");
     assert!(tex.contains("\\section*{Main Heading}") && tex.contains("\\subsection*{Second Level}"), "{tex}");
     assert!(tex.contains("\\textbf{bold}") && tex.contains("\\textit{italic}"), "{tex}");
     assert!(tex.contains("\\href{https://example.com/x}{a link}"), "{tex}");
@@ -684,7 +684,7 @@ fn deep_nesting_is_bounded() {
     assert!(started.elapsed() < std::time::Duration::from_secs(10), "{:?}", started.elapsed());
 }
 
-/// An equation inserted or edited in WordCraft stores this crate's linear text, which writes a script
+/// An equation inserted or edited in MOGA Texto stores this crate's linear text, which writes a script
 /// on a script as `〖a^b〗^c` (#6075). LaTeX export turns that into a TeX group; the brackets
 /// themselves can't be set by the export's preamble.
 #[test]
@@ -1033,7 +1033,7 @@ fn bounded_scans_keep_ordinary_markdown_and_entities() {
     assert!(t.contains(&"a".repeat(40)), "{t}");
 }
 
-/// A document's hyperlink can be `javascript:` (WordCraft refuses to follow it); the exported
+/// A document's hyperlink can be `javascript:` (MOGA Texto refuses to follow it); the exported
 /// HTML and Markdown must not hand it to a browser either. Web, mail, bookmark and relative links
 /// still export as links.
 #[test]

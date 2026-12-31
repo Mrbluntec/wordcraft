@@ -19,8 +19,8 @@
 //! store, in the background if startup has stopped waiting. The next startup retries the rest.
 //!
 //! The copy adds missing locales and leaves existing shared entries and the old store intact. A
-//! locale that was copied, seen in the shared store by an attempt or removed there by WordCraft
-//! is recorded as handled, so a retry doesn't bring a removed pack back. WordCraft reads the
+//! locale that was copied, seen in the shared store by an attempt or removed there by MOGA Texto
+//! is recorded as handled, so a retry doesn't bring a removed pack back. MOGA Texto reads the
 //! installed packs from their folders. The private installed record is copied into an empty
 //! shared pack store only. The shared store keeps its own download setting.
 

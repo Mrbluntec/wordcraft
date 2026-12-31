@@ -287,8 +287,8 @@ fn text_box_in_a_linked_nested_group_survives_pruning() {
 }
 
 /// #9942: the shared model keeps left-to-right vertical text (`tbLrV`, `mongolianVert`) apart from
-/// right to left. Until WordCraft lays it out, a file with it still opens, and the cell, the
-/// section and the text box turn as WordCraft's vertical text does.
+/// right to left. Until MOGA Texto lays it out, a file with it still opens, and the cell, the
+/// section and the text box turn as MOGA Texto's vertical text does.
 #[test]
 fn left_to_right_vertical_text_still_opens() {
     let cell = r#"<w:tbl><w:tblPr/><w:tblGrid><w:gridCol w:w="2000"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w="2000" w:type="dxa"/><w:textDirection w:val="tbLrV"/></w:tcPr><w:p><w:r><w:t>Cell</w:t></w:r></w:p></w:tc></w:tr></w:tbl>"#;

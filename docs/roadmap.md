@@ -1,4 +1,4 @@
-# WordCraft roadmap: milestones and what's next
+# MOGA Texto roadmap: milestones and what's next
 
 > **Validation status:** 2026-11-12 · minor · #5875 round 18: package entry and availability lookups carry explicit absence/unknown states; the observation gate resolves bounded helper/accessor aliases and pins completeness predicates and reader derives. Qualified standard macros and four inert attributes are supported; named-field bindings and trait bodies remain closed grammar. Synthetic controls only; independent endpoint review remains required and readiness estimates are unchanged.
 
@@ -22,7 +22,7 @@ live trackers **#8994** (bugs reported since v0.20.0: 61 items, 18 checked, 43 o
    port regressions (#7678, #7679, #7824, #7973–#7976, #7978, #7983, #7985, #7987, #8018–#8020,
    #8022) are now closed.
 2. **One craft-libs repin PR.** craft-libs fixes now land on craft-libs `main`; `next` is gone.
-   WordCraft gets them through a single `rev` move, then a small PR switches on the new options.
+   MOGA Texto gets them through a single `rev` move, then a small PR switches on the new options.
 3. **Then the beta gaps.** With the remaining port work (~25–45 h, not re-priced since 2026-11-28)
    the beta gaps put beta ~175–275 h away (estimated, last re-measured 2026-11-28 against `6fbf780789`;
    ready for real work is ~63%, beta is ~75%): DOCX real-world corpus (gap #1), preserving
@@ -48,7 +48,7 @@ every day, checked end to end on the main platform (macOS desktop), including sa
 | Share or print: export PDF, print | partial (not blocking) | PDF export solid (krilla); desktop printing goes through a PDF, no native print dialog (gap #6) | 0 (beta work: 6–10) |
 
 **Result: passed before the port.** At that check every core workflow completed on macOS and the work saved and
-reopened; the partial rows were fidelity gaps (beta work), not broken workflows. WordCraft stays **alpha**.
+reopened; the partial rows were fidelity gaps (beta work), not broken workflows. MOGA Texto stays **alpha**.
 
 **Not re-verified.** This table was checked before the craft-ui port (#7101). It has not been
 re-run on main. It needs re-checking after the P0s in #8994 and #10029 (carrying over open items from closed #7671 and #8993) are fixed. Multi-window risk (#7822):
@@ -93,7 +93,7 @@ languages, screen-reader access, ecosystem decisions (VBA, add-ins, cloud), an i
 | 2026-11-03 | trivial | DOCX text-frame anchor locks survive JSON and two save/reopen cycles, including position and size edits |
 | 2026-11-03 | minor | M15: Arabic mirrored interface (#1195); 28 UI languages from craft-i18n; Hebrew UI, native-speaker review and native IME acceptance (#155–#164) remain open |
 | 2026-10-31 | minor | #3398: persistent screen-only green, cream and gray paper presets, with document backgrounds and export colors retained. Read Mode None follows the screen preset; Sepia/Inverse retain priority. |
-| 2026-10-31 | minor | #3693: Delete Previous Sentence command and keyboard dispatch, with sentence/paragraph/cell, selection, undo and tracking regressions. Additional WordCraft behavior; Word-parity estimates unchanged. |
+| 2026-10-31 | minor | #3693: Delete Previous Sentence command and keyboard dispatch, with sentence/paragraph/cell, selection, undo and tracking regressions. Additional MOGA Texto behavior; Word-parity estimates unchanged. |
 | 2026-10-29 | trivial | HTML import keeps preformatted lines with CR, CRLF or LF input newlines (#4810); numeric character references retain their separate meaning; readiness estimates unchanged. |
 | 2026-10-25 | trivial | egui 0.37 migration: 27 interface languages remain pinned by `craft-i18n.rev` (9205108…); input-method surrounding-delete and commit handling has synthetic regressions only, with managed CI passing; native acceptance (#155–#164) and native-speaker review remain open |
 | 2026-10-18 | trivial | M6: Manage Sources imports Word's `Sources.xml` (#2640) |

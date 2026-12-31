@@ -51,13 +51,13 @@
     <string>zh-Hant</string>
   </array>
   <key>CFBundleDisplayName</key>
-  <string>WordCraft</string>
+  <string>MOGA Texto</string>
   <key>CFBundleName</key>
-  <string>WordCraft</string>
+  <string>MOGA Texto</string>
   <key>CFBundleExecutable</key>
-  <string>WordCraft</string>
+  <string>MOGA Texto</string>
   <key>CFBundleIdentifier</key>
-  <string>ai.storyteller.wordcraft</string>
+  <string>ec.moga.texto</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundlePackageType</key>
@@ -73,7 +73,7 @@
   <key>WordCraftBuildCommit</key>
   <string>@BUILD_SHA@</string>
   <key>CFBundleIconFile</key>
-  <string>WordCraft</string>
+  <string>MOGA Texto</string>
   <key>LSApplicationCategoryType</key>
   <string>public.app-category.productivity</string>
   <!-- Must match MACOSX_DEPLOYMENT_TARGET in package.sh. Big Sur is the first release on
@@ -87,9 +87,9 @@
   <key>NSRequiresAquaSystemAppearance</key>
   <false/>
   <key>NSHumanReadableCopyright</key>
-  <string>Copyright © the WordCraft authors. MIT OR Apache-2.0.</string>
+  <string>Copyright © the MOGA Texto authors. MIT OR Apache-2.0.</string>
 
-  <!-- Documents WordCraft opens (system type declarations). -->
+  <!-- Documents MOGA Texto opens (system type declarations). -->
   <key>CFBundleDocumentTypes</key>
   <array>
     <dict>

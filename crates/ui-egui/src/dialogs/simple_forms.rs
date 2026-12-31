@@ -15,7 +15,7 @@ use super::host::{DialogHooks, Settle, open_with};
 use crate::WordApp;
 
 /// Opens the dialog `name` when it is one of this file's. An unavailable dialog (Edit Field Code without a field, Cell
-/// Margins outside a table, Edit Chart Title without a chart WordCraft can edit) opens nothing. The context only
+/// Margins outside a table, Edit Chart Title without a chart MOGA Texto can edit) opens nothing. The context only
 /// recalls a dialog's remembered values (`HostedParamDialog::new`); before the window's first frame there is none, and
 /// a bare context recalls nothing, so the dialog still opens for the user who asked (as production's did).
 pub(crate) fn open(app: &mut WordApp, name: &str, _params: &Value, parent: Option<DialogId>) -> Option<DialogId> {
@@ -138,7 +138,7 @@ fn selection_text(app: &WordApp) -> String {
     serde_json::to_string(&app.session.sel).unwrap_or_default()
 }
 
-/// Chart Design › Chart Title › Edit Title…: the selected chart's title as text. `None` without a chart WordCraft can
+/// Chart Design › Chart Title › Edit Title…: the selected chart's title as text. `None` without a chart MOGA Texto can
 /// edit (the same charts `chart.title` takes).
 fn open_chart_title(app: &mut WordApp, ctx: &Context, parent: Option<DialogId>) -> Option<DialogId> {
     let chart = wordcraft_engine::cmd::chart::selected_chart(&app.session)?;

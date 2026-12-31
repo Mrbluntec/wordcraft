@@ -24,7 +24,7 @@ fn conversion_font_notes_follow_the_output_format_and_pages() {
     let mut doc = Document::new();
 
     // Pick a real non-metric core substitution available on this runner, when there is one.
-    // WordCraft's own bundled Source Sans 3 is the font on the first page.
+    // MOGA Texto's own bundled Source Sans 3 is the font on the first page.
     let (font, expected) = ["Cambria", "Calibri", "Arial", "Times New Roman", "Courier New"]
         .into_iter()
         .find_map(|font| {

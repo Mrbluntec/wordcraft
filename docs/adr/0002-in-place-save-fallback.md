@@ -7,7 +7,7 @@ fail for an ordinary, unencrypted document save, the only way to save over that 
 to open the destination and write the new bytes in place.
 
 Writing in place gives up atomic replacement: a crash or power loss mid-write leaves the
-destination half-written on disk. Because of that risk, WordCraft limits in-place writes with
+destination half-written on disk. Because of that risk, MOGA Texto limits in-place writes with
 four rules:
 
 1. **Confirmed network volumes only.** A save checks the destination volume first (`GetDriveType`
@@ -25,7 +25,7 @@ four rules:
    `try_lock` retries on Unix; `FILE_SHARE_READ` write-exclusion on Windows), re-runs any
    `ifUnchanged` check on the open handle, and refuses conditional saves on Unix where concurrent
    non-locking writers cannot be excluded.
-4. **Persistent per-user recovery backup.** Before overwriting the destination, WordCraft copies and
+4. **Persistent per-user recovery backup.** Before overwriting the destination, MOGA Texto copies and
    synchronizes the original bytes into `backup.bin` alongside `manifest.json` under the
    persistent per-user recovery folder (`<recovery_root>/in-place/<id>/`, never `std::env::temp_dir()`).
    After a successful write and verification, `manifest.json` is deleted first so any transiently

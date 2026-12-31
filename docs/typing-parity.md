@@ -9,7 +9,7 @@
 > **Track Changes update** · 2026-12-26 · New hyperlink text and inserted equations carry insertion revisions (#11824).
 
 What Word does when you type, observed black-box (same keystrokes typed into Word and
-WordCraft, results read back paragraph by paragraph) and pinned by tests in
+MOGA Texto, results read back paragraph by paragraph) and pinned by tests in
 `crates/engine/src/tests/typing.rs`. When typing behaviour changes, change it here and in the
 tests together. Line breaking and pagination are in [`layout-parity.md`](layout-parity.md); the
 overall picture is in [`target-app-parity.md`](target-app-parity.md).
@@ -20,7 +20,7 @@ Equation structure insertion, typing and caret-triggered build-up share a conser
 
 ## Additional editing command: Delete Previous Sentence (#3693)
 
-`text.deleteSentenceBack` is a WordCraft extension requested for Ctrl+Shift+Backspace
+`text.deleteSentenceBack` is a MOGA Texto extension requested for Ctrl+Shift+Backspace
 (Cmd+Shift+Backspace on macOS), not an observed Word default. It deletes from the caret
 back to the start of its sentence; at the start of a sentence it deletes the previous
 sentence, including its trailing spaces. It uses the same boundaries as Select Sentence
@@ -78,10 +78,10 @@ performed for this change.
 Enter at the end of a paragraph containing exactly `=rand()` or `=lorem()` replaces
 the formula with five paragraphs of three sentences and leaves the caret in a following
 empty paragraph. `=rand(p)` / `=lorem(p)` set the paragraph count; `(p,s)` sets both
-counts. WordCraft accepts integers from 1 to 200 for each count; if either parameter
+counts. MOGA Texto accepts integers from 1 to 200 for each count; if either parameter
 is invalid or outside that range, both revert to 5/3. Other text, a selection or Enter
 inside the formula follows ordinary Enter behaviour. The English text is original to
-WordCraft; lorem ipsum uses traditional pseudo-Latin. This implements the issue's
+MOGA Texto; lorem ipsum uses traditional pseudo-Latin. This implements the issue's
 requested defaults; the exact numerical limits have not been compared in Word.
 
 The replacement and its paragraph breaks are one undo step. Typing and paragraph
@@ -119,7 +119,7 @@ Bullets and Numbering decide whether to toggle off from the selected paragraphs'
 | Undo after a heading list | one step: paragraph styles and the heading styles' numbers come back | `undo_takes_a_heading_preset_back_in_one_step` |
 | A paragraph whose numbering was switched off, then Heading 2 from a heading-linked list | numbered (1.1) by the style | `applying_a_numbered_heading_style_numbers_the_paragraph` |
 | `1. ` typed in a Heading 1 (also `a) ` in a Heading 2, `1. ` in a Subtitle) | numbered, the style kept; only body text becomes List Paragraph (checked in Word for Mac, 2026-10-15) | `typing_1_dot_in_a_heading_keeps_the_heading_style` |
-| `---` or `+--+--+` Enter in a heading numbered by a heading-linked list, at the top of the document or below another paragraph | stays text, with no border or table, and the heading keeps its number, as in a paragraph numbered directly (WordCraft's rule; not compared with Word) | `border_and_table_lines_stay_text_in_a_style_numbered_heading` |
+| `---` or `+--+--+` Enter in a heading numbered by a heading-linked list, at the top of the document or below another paragraph | stays text, with no border or table, and the heading keeps its number, as in a paragraph numbered directly (MOGA Texto's rule; not compared with Word) | `border_and_table_lines_stay_text_in_a_style_numbered_heading` |
 | ⌘Z right after an AutoFormat | undoes only the AutoFormat (`* ` comes back as text) | `undo_right_after_autoformat_undoes_only_the_autoformat` |
 
 ## Undo
@@ -133,7 +133,7 @@ Bullets and Numbering decide whether to toggle off from the selected paragraphs'
 
 ³ Not re-observed side by side in Word for this change: Word's undo list does not grow when a
 key changes nothing, and the document is not marked edited. The gap was found by the read-only
-audit, which measured WordCraft's own history.
+audit, which measured MOGA Texto's own history.
 
 ## Paste
 
@@ -154,7 +154,7 @@ formatting of the text before the cursor. Not yet compared side by side in Word.
 
 ## Track Changes
 
-With tracking on, WordCraft records newly inserted hyperlink text and the equation itself as
+With tracking on, MOGA Texto records newly inserted hyperlink text and the equation itself as
 insertions. Reject All removes them and restores any text the equation replaced, including after
 a DOCX save and reopen (`new_links_and_equations_are_tracked_through_docx`, #11824).
 
@@ -169,10 +169,10 @@ a DOCX save and reopen (`new_links_and_equations_are_tracked_through_docx`, #118
 | Select All, then Delete or Backspace | the whole document goes, tables included, also when it starts with a table; one empty paragraph is left | `select_all_then_delete_removes_tables` |
 | Backspace / Delete with a whole table selected (Select Table, or every cell dragged over) | Backspace removes the table, like Delete Table (one undo step; with tracking on its text is marked deleted and the structure stays); the caret goes to the paragraph after it. Delete clears the cells and keeps the table (each cell as below). A nested table goes on its own and leaves the cell's paragraph; a table that was the only block leaves one empty paragraph | `backspace_with_the_whole_table_selected_removes_the_table`, `delete_with_the_whole_table_selected_clears_the_cells_and_keeps_the_table`, `backspace_on_a_selected_nested_table_removes_only_it`, `backspace_on_a_selected_table_that_is_the_only_block_leaves_an_empty_paragraph`, `tracked_backspace_on_a_selected_table_marks_its_text_deleted_like_delete_table` |
 | Backspace / Delete with a table and the paragraph before or after it selected | both remove the table, whatever end the selection starts in; the text around joins. Any table the selection covers whole goes, at any nesting level | `delete_or_backspace_with_the_table_and_the_paragraph_after_selected_removes_the_table`, `delete_or_backspace_with_the_paragraph_before_and_the_table_selected_removes_the_table` |
-| Backspace / Delete with whole rows or columns selected | Backspace deletes the rows or columns (Delete Rows / Delete Columns); Delete clears their cells. One selected cell is just that cell, also in a one-row or one-column table: Backspace clears it. A cleared cell is left with one empty paragraph, however many it had, with the formatting of its last paragraph (whose mark ends the cell); a table nested in it goes too (checked against Word 2019 for Windows, #2802). With Track Changes on, Delete still marks the cells' text deleted as before. **Differs:** in a 1×1 table, Select Cell then Backspace removes the table (WordCraft has no end-of-row mark to tell the cell from the whole table; the end-of-row caret position is still missing, #1844) | `backspace_deletes_selected_rows_and_delete_clears_them`, `backspace_deletes_selected_columns_and_delete_clears_them`, `backspace_on_one_selected_cell_of_a_one_row_or_one_column_table_clears_it`, `delete_on_whole_cells_leaves_one_empty_paragraph_in_each`; `delete_range` edge cases: `edit::tests::a_range_ending_at_the_end_of_a_cell_that_isnt_the_last_keeps_the_table` and five more (other tables, nested tables, story ends, headers and footnotes, content controls, nesting past the paragraph walk) |
-| Table Layout › Delete Table / Rows / Columns / Cells (tracking on) | like Word deleting a selected table: the cells' text is marked deleted and the table structure stays (WordCraft has no tracked row or column deletion, `w:trPr/w:del`, so rows and columns keep their cells too, where Word's Accept removes the rows); text you inserted yourself is just removed; Reject All restores the text. A table, row or column with no text at all (empty, or its deletion already accepted) is removed as with tracking off; one whose text is all already marked deleted is left alone with a message (accept or reject first). Delete Columns leaves a merged cell that also spans a kept column alone (it narrows, keeping its text). A content control locked against deletion, or content locked against editing, refuses the delete with tracking on or off | `tests::revision_checks::tracked_table_delete_marks_the_text_deleted_and_reject_all_restores_it`, `tracked_row_column_and_cell_deletes_mark_their_text_deleted`, `tracked_table_delete_over_tracked_insertions_rejects_back_to_the_original`, `table_deletes_refuse_a_control_locked_against_deletion`, `tracked_delete_table_removes_a_table_with_no_live_text`, `delete_columns_leaves_a_merged_cell_that_keeps_a_column_alone`, `tracked_row_and_column_deletes_over_tracked_changes_reject_back_to_the_original` |
-| Change Case (Shift+F3, Home › Aa) (tracking on) | Word shows no insertion or deletion markup (checked with Formatting markup set to none, so Word may record it as a hidden formatting revision). **Differs:** WordCraft records the changed letters as a tracked deletion of the old and insertion of the new, since case isn't a run property a formatting revision could hold; Reject All restores the old case, Accept All keeps the new. Your own tracked insertion is rewritten in place; already-deleted text is left alone and doesn't count (with tracking off too), so changing case again (or Shift+F3) works from the visible text. Refused in content locked against editing | `tests::revision_checks::tracked_change_case_rejects_back_to_the_original_case`, `tracked_change_case_of_own_insertion_stays_an_insertion`, `tracked_change_case_twice_reads_only_the_live_text`, `tracked_change_case_handles_sharp_s_and_mixed_formatting`, `change_case_refuses_content_locked_against_editing` |
-| Insert a field, a page number at the caret or an updating date (tracking on) | WordCraft records the field as an insertion. Reject All restores any text it replaced, including after a DOCX round trip (#11824) | `rejecting_tracked_inline_fields_restores_the_original_text_after_reopening` |
+| Backspace / Delete with whole rows or columns selected | Backspace deletes the rows or columns (Delete Rows / Delete Columns); Delete clears their cells. One selected cell is just that cell, also in a one-row or one-column table: Backspace clears it. A cleared cell is left with one empty paragraph, however many it had, with the formatting of its last paragraph (whose mark ends the cell); a table nested in it goes too (checked against Word 2019 for Windows, #2802). With Track Changes on, Delete still marks the cells' text deleted as before. **Differs:** in a 1×1 table, Select Cell then Backspace removes the table (MOGA Texto has no end-of-row mark to tell the cell from the whole table; the end-of-row caret position is still missing, #1844) | `backspace_deletes_selected_rows_and_delete_clears_them`, `backspace_deletes_selected_columns_and_delete_clears_them`, `backspace_on_one_selected_cell_of_a_one_row_or_one_column_table_clears_it`, `delete_on_whole_cells_leaves_one_empty_paragraph_in_each`; `delete_range` edge cases: `edit::tests::a_range_ending_at_the_end_of_a_cell_that_isnt_the_last_keeps_the_table` and five more (other tables, nested tables, story ends, headers and footnotes, content controls, nesting past the paragraph walk) |
+| Table Layout › Delete Table / Rows / Columns / Cells (tracking on) | like Word deleting a selected table: the cells' text is marked deleted and the table structure stays (MOGA Texto has no tracked row or column deletion, `w:trPr/w:del`, so rows and columns keep their cells too, where Word's Accept removes the rows); text you inserted yourself is just removed; Reject All restores the text. A table, row or column with no text at all (empty, or its deletion already accepted) is removed as with tracking off; one whose text is all already marked deleted is left alone with a message (accept or reject first). Delete Columns leaves a merged cell that also spans a kept column alone (it narrows, keeping its text). A content control locked against deletion, or content locked against editing, refuses the delete with tracking on or off | `tests::revision_checks::tracked_table_delete_marks_the_text_deleted_and_reject_all_restores_it`, `tracked_row_column_and_cell_deletes_mark_their_text_deleted`, `tracked_table_delete_over_tracked_insertions_rejects_back_to_the_original`, `table_deletes_refuse_a_control_locked_against_deletion`, `tracked_delete_table_removes_a_table_with_no_live_text`, `delete_columns_leaves_a_merged_cell_that_keeps_a_column_alone`, `tracked_row_and_column_deletes_over_tracked_changes_reject_back_to_the_original` |
+| Change Case (Shift+F3, Home › Aa) (tracking on) | Word shows no insertion or deletion markup (checked with Formatting markup set to none, so Word may record it as a hidden formatting revision). **Differs:** MOGA Texto records the changed letters as a tracked deletion of the old and insertion of the new, since case isn't a run property a formatting revision could hold; Reject All restores the old case, Accept All keeps the new. Your own tracked insertion is rewritten in place; already-deleted text is left alone and doesn't count (with tracking off too), so changing case again (or Shift+F3) works from the visible text. Refused in content locked against editing | `tests::revision_checks::tracked_change_case_rejects_back_to_the_original_case`, `tracked_change_case_of_own_insertion_stays_an_insertion`, `tracked_change_case_twice_reads_only_the_live_text`, `tracked_change_case_handles_sharp_s_and_mixed_formatting`, `change_case_refuses_content_locked_against_editing` |
+| Insert a field, a page number at the caret or an updating date (tracking on) | MOGA Texto records the field as an insertion. Reject All restores any text it replaced, including after a DOCX round trip (#11824) | `rejecting_tracked_inline_fields_restores_the_original_text_after_reopening` |
 | Unlink Fields (Ctrl+Shift+F9) (tracking on) | not tracked, like Word: the field's result stays as ordinary text. Refused in content locked against editing | `tests::revision_checks::tracked_unlink_keeps_the_result_as_plain_text`, `unlink_refuses_a_field_in_content_locked_against_editing` |
 
 > **Three-column preset update:** 2026-10-15 · `blankThree` headers/footers start the caret in the first of three table cells (#2197). `text.tab` reaches the next cell and `text.insert` edits it through the existing command path. `crates/engine/tests/it/three_column_headers.rs` checks cell navigation, independent formatting, preset/text undo/redo and repeated DOCX save/reopen.
@@ -182,7 +182,7 @@ a DOCX save and reopen (`new_links_and_equations_are_tracked_through_docx`, #118
 Word's documented keyboard behaviour (Microsoft's shortcut list, feature names only); the
 Windows/Linux keys are given first, macOS second.
 
-Within a paragraph, WordCraft's Left and Right keys skip deleted text the editor leaves out
+Within a paragraph, MOGA Texto's Left and Right keys skip deleted text the editor leaves out
 of the line (#8746). This includes body deletions shown in balloons and revisions suppressed
 by the Hidden deletion or moved-from mark. Deletions still shown inline keep their caret stops,
 including in headers and notes when the body uses balloons. Shift extends across the same stops.
@@ -206,7 +206,7 @@ including in headers and notes when the body uses balloons. Shift extends across
 | AltGr (Right Alt on Polish, German, Czech… layouts) | AltGr+letter types the layout's character (AltGr+S → ś, AltGr+L → ł) and a bare AltGr tap does nothing; neither opens KeyTips. On Linux AltGr is the Right Alt key with Level 3 Shift, not Alt, so its modifiers event no longer reads as Alt let go (#2388); on Windows it is Ctrl+Alt. Right Alt on a layout without AltGr (US) is Alt and opens KeyTips like Left Alt | ui-egui `altgr_types_its_characters_without_keytips` |
 | Shift+Right (⇧→) at the end of a cell's text | the whole cell is selected first (its end-of-cell mark); the next Shift+Right selects the next cell with it. In an empty cell the first press selects the cell | `shift_right_at_the_end_of_a_cell_selects_the_cell_first` |
 | Left / Right (← / →) next to an equation | the arrow steps into the equation instead of over it: Right from just before it opens it at its start, Left from just after it opens it at its end. The arrows then move inside it; past its far end the caret leaves on that side, so the same arrow goes on to the text (or, with two equations side by side, steps into the next one: not yet compared with Word). With text selected, the arrow only collapses the selection, as elsewhere; Shift+Left / Right still selects over the equation as one character. **Differs:** not in right-to-left or mixed-direction paragraphs yet (see Known gaps) (#4138) | `left_and_right_keys_step_into_and_out_of_an_equation`, `right_out_of_an_equation_steps_into_the_one_beside_it`; `cmd::equation::tests::left_and_right_step_into_an_equation_next_to_the_caret` |
-| Left / Right and Ctrl+Left / Right across a tracked deletion (#8268, #8772) | WordCraft skips hidden deleted text and equations within a paragraph in No Markup, for both character and word movement. In a paragraph that supports entering equations with the arrow keys, Left / Right can enter a visible equation immediately beyond the deletion. Shift+Left / Right and Shift+Ctrl+Left / Right extend the selection across it. When deleted text is visible inline, it keeps its ordinary caret stops. | `tests::horizontal_caret_skips_hidden_tracked_deletions`, `tests::word_caret_skips_hidden_tracked_deletions`, `tests::bidi::arrow_keys_skip_hidden_deletions_in_rtl_text`, `tests::bidi::word_moves_skip_hidden_deletions_in_rtl_text`, `arrow_keys_skip_a_deleted_equation_in_no_markup`, `arrow_keys_enter_a_visible_equation_across_a_hidden_deletion` |
+| Left / Right and Ctrl+Left / Right across a tracked deletion (#8268, #8772) | MOGA Texto skips hidden deleted text and equations within a paragraph in No Markup, for both character and word movement. In a paragraph that supports entering equations with the arrow keys, Left / Right can enter a visible equation immediately beyond the deletion. Shift+Left / Right and Shift+Ctrl+Left / Right extend the selection across it. When deleted text is visible inline, it keeps its ordinary caret stops. | `tests::horizontal_caret_skips_hidden_tracked_deletions`, `tests::word_caret_skips_hidden_tracked_deletions`, `tests::bidi::arrow_keys_skip_hidden_deletions_in_rtl_text`, `tests::bidi::word_moves_skip_hidden_deletions_in_rtl_text`, `arrow_keys_skip_a_deleted_equation_in_no_markup`, `arrow_keys_enter_a_visible_equation_across_a_hidden_deletion` |
 | Left / Right across a wholly deleted paragraph (#8743) | In No Markup, Left and Right skip paragraphs whose text and paragraph mark are both deleted. Shift+Left / Right crosses the same gap without moving the selection anchor. A visible empty paragraph and deletions shown inline still have caret stops. | `arrow_keys_skip_wholly_deleted_paragraphs_in_no_markup`, `arrow_keys_stop_in_a_visible_empty_paragraph_in_no_markup` |
 
 ## AutoCorrect and AutoFormat as you type
@@ -260,7 +260,7 @@ no-break space, a figure space or an ideographic space (`autocorrect_finds_the_w
   nothing: Word doesn't either. Undoing a TWo INitial CApitals fix adds the word to the INitial
   CAps list (as in Word, checked on the Mac: `TWo ` typed again isn't corrected; same switch rule as First Letter). The first word of a
   paragraph has no word before it, so nothing is added there; Word also left the retyped first
-  word ("hello") lowercase in that paragraph, which WordCraft doesn't (paragraph-level
+  word ("hello") lowercase in that paragraph, which MOGA Texto doesn't (paragraph-level
   suppression, only for the paragraph where the Undo happened: Word capitalises the first word
   of a new paragraph again; a separate follow-up). Word adds nothing in bulleted-list paragraphs; not covered
   (`undoing_a_sentence_capital_adds_a_first_letter_exception`,
@@ -289,14 +289,14 @@ no-break space, a figure space or an ideographic space (`autocorrect_finds_the_w
 - `1/2 1/4 3/4` → `½ ¼ ¾`; `1st 22nd 13th` get superscript suffixes (`ordinals_become_superscript`).
 - With `*Bold* and _italic_ as real formatting` on (`tools.autocorrect {"boldItalic": true}`;
   off by default), `*word*` becomes bold `word` and `_word_` italic `word`, without the marks,
-  when the word is finished ¹. The rest of this item is WordCraft's own rule: the marks may
-  enclose several words; WordCraft converts a span only when the opening mark starts a word and
+  when the word is finished ¹. The rest of this item is MOGA Texto's own rule: the marks may
+  enclose several words; MOGA Texto converts a span only when the opening mark starts a word and
   the text inside holds a letter or digit and does not start or end with a space, so `2*3*`,
   `file_name_` and `*?!*` stay as typed, and so do marks around a picture, field or content
   control. AutoCorrect then goes on with the word without its marks, so `*teh* ` becomes bold
   `The `, and it corrects the first word of a span of several words as it is typed, so
   `*teh end* ` becomes bold `The end `. Undo right after brings the marks
-  back (after Enter, the Enter stays). With Track Changes on, WordCraft converts only marks the
+  back (after Enter, the Enter stays). With Track Changes on, MOGA Texto converts only marks the
   current author typed as tracked insertions, and it converts nothing while formatting is
   limited to the document's styles (`bold_and_italic_marks_become_formatting`,
   `bold_and_italic_marks_stay_as_typed_unless_they_enclose_words`,
@@ -311,7 +311,7 @@ no-break space, a figure space or an ideographic space (`autocorrect_finds_the_w
   keeping its formatting (tracked with Track Changes on), and links it. The same text, text with
   a line break (typed or selected), a selection over several paragraphs, one holding a picture
   or field, or one inside a field's result keeps its text and is only linked, as Word shows
-  `<<Selection in Document>>` there (WordCraft's rule for those; not compared live). A changed
+  `<<Selection in Document>>` there (MOGA Texto's rule for those; not compared live). A changed
   Text to display that is not applied is reported: the status line says so and `insert.link`
   returns a `warning` (#8541)
   (`a_link_on_a_selection_shows_the_text_to_display`, `a_link_over_two_paragraphs_keeps_their_text`,
@@ -321,7 +321,7 @@ no-break space, a figure space or an ideographic space (`autocorrect_finds_the_w
   `<<Selection in Document>>` and the block keeps its text (#8581;
   `a_column_selection_in_one_paragraph_is_not_one_line`). The link itself doesn't reach the
   block: `insert.link` inserts the link text at the block's top-left corner and leaves the
-  block's own text unlinked (#8602; WordCraft's own rule; not compared live).
+  block's own text unlinked (#8602; MOGA Texto's own rule; not compared live).
 - A field covers only its own result: text typed or pasted with the caret just after a field
   (a Zotero citation at the end of a paragraph, the caret put there with a click) goes after
   the field, not into its result (#898; `typing_after_a_citation_goes_outside_its_field`).
@@ -334,7 +334,7 @@ no-break space, a figure space or an ideographic space (`autocorrect_finds_the_w
   untracked, as Insert › Table inserts one
   (`a_tracked_table_line_keeps_its_characters_as_a_deletion`). A line holding a tracked
   deletion stays as it is, so Enter after the deleted characters is a plain Enter. This is
-  WordCraft's own rule.
+  MOGA Texto's own rule.
 - With formatting left out of the Track Changes markup, the border at the top of a story is not
   a formatting change and Reject All keeps it
   (`a_border_line_at_the_top_with_formatting_markup_off_is_not_a_formatting_change`); the
@@ -352,7 +352,7 @@ no-break space, a figure space or an ideographic space (`autocorrect_finds_the_w
   `built_in_heading_styles_are_off_by_default`): Enter
   twice after a line of five or fewer words that does not end with punctuation makes the line
   Heading 1; one or two tabs before it make it Heading 2 or 3, and the tabs are removed ¹
-  (`two_enters_after_a_short_line_make_it_a_heading`). The rest is WordCraft's own rule: the
+  (`two_enters_after_a_short_line_make_it_a_heading`). The rest is MOGA Texto's own rule: the
   line is a Normal paragraph of the main text (not in a list, a table, a header or a text box)
   with no outline level, and ends in a letter or digit
   (`a_line_that_is_not_a_short_line_of_body_text_stays_as_it_is`); the caret stays in the
@@ -424,7 +424,7 @@ no-break space, a figure space or an ideographic space (`autocorrect_finds_the_w
   continue it (`\int_0^1`, `\alpha+` gives `α+`), which keeps that character and builds nothing
   up yet; a letter or digit leaves it as typed (`\alpha1`). Observed in Word for Windows
   (Microsoft 365, build 16.0.20326, default Math AutoCorrect) on PR #4938. Not observed in Word
-  yet, so WordCraft's own choices: Enter or an arrow key builds the operator without going into
+  yet, so MOGA Texto's own choices: Enter or an arrow key builds the operator without going into
   its operand, and an operator ending another one's operand (`∫∫`) takes what is typed next
   (#4917; `equation::tests::an_autocorrected_operator_waits_for_its_limits`,
   `a_math_name_is_corrected_by_any_character_that_cannot_continue_it`).
@@ -555,7 +555,7 @@ address are checked (`address_after_a_wide_space_is_an_internet_token`, in craft
   and send replacement text. The web build's hidden text field does this whenever its contents
   change other than by adding to the end: Backspace and corrections from phone keyboards, and
   the Chrome caret jump below. The 0.37 desktop bridge can also deliver character- or
-  byte-counted surrounding deletions from the input method. WordCraft erases those characters as Backspace erases a selection, stopping at the
+  byte-counted surrounding deletions from the input method. MOGA Texto erases those characters as Backspace erases a selection, stopping at the
   paragraph's ends, then types the new text. The new text keeps the erased text's formatting
   and never overtypes what follows. Erasing and retyping stay in the open typing undo step, and
   typing after them joins it too (#1480,
@@ -676,7 +676,7 @@ address are checked (`address_after_a_wide_space_is_an_internet_token`, in craft
 
 ## How to compare
 
-- WordCraft: the headless `ui_shot` example (no window, no focus) with `UI_SHOT_FULL=1` prints
+- MOGA Texto: the headless `ui_shot` example (no window, no focus) with `UI_SHOT_FULL=1` prints
   the whole `document.inspect`; drive it with `ui.type` / `ui.key` lines so keys take the real
   input path.
 - Word: the machine is shared. Prefer AppleScript that doesn't take focus (open, read
@@ -760,7 +760,7 @@ DOCX and Undo/Redo (Leaf #152). No new Word or native UI comparison was run.
 | 2026-11-03 | trivial | Alt+numpad codes type their character in text boxes too (Find what, dialog fields), not the digits or nothing (#4403) |
 | 2026-11-03 | trivial | Find smart-quoted text with a keyboard apostrophe (#5388); exact search modes and replacement spelling preserved. |
 | 2026-11-01 | minor | English spelling by dialect from SCOWL 2026: typed British, Canadian and Australian text, modern words and ordinals pinned (#40, #520, #1281, #1045; CP2) |
-| 2026-10-31 | minor | #3693: Delete Previous Sentence command and keyboard dispatch, with sentence/paragraph/cell, selection, undo and tracking regressions. Additional WordCraft behavior; Word-parity estimates unchanged. |
+| 2026-10-31 | minor | #3693: Delete Previous Sentence command and keyboard dispatch, with sentence/paragraph/cell, selection, undo and tracking regressions. Additional MOGA Texto behavior; Word-parity estimates unchanged. |
 | 2026-10-29 | trivial | Relative font-size commands preserve mixed sizes in the selection (#4903); existing button steps and one-point shortcuts are unchanged; readiness estimates unchanged |
 | 2026-10-28 | trivial | Highlighting at a caret leaves the word alone and sets the colour for what is typed next (#4086). |
 | 2026-10-28 | trivial | Arabic Backspace removes one combining mark and keeps its base letter (#4757); stored mark order, caret/forward-Delete and other-script behavior retained; original synthetic command/history/protection/save-reopen checks, no native Word comparison; readiness estimates unchanged |

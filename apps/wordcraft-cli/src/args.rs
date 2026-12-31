@@ -13,7 +13,7 @@ const EXIT_STATUS: &str = "Exit status:\n  0  success\n  1  the command failed (
 /// The top-level `--help` ends with the environment and the exit status.
 const TOP_NOTES: &str = "A password-protected Word file is opened with --password PASS, --password-file PATH or the WORDCRAFT_PASSWORD environment variable; a password given on the command line is readable by every other process, so the other two are better. A file opened with a password is written with it again, as the app does. Exports that cannot carry a password (pdf, html, txt) stay plain.\n\nPaper: documents created here, and HTML, Markdown and text files (which give no page size), use the system region's paper (A4, or Letter in the US and other Letter regions), read from LC_ALL / LC_PAPER / LANG or the platform. Set WORDCRAFT_REGION=en-US (or another tag) for the same output on every machine.\n\nEnvironment:\n  WORDCRAFT_PASSWORD  the password of a protected Word file, when neither --password nor --password-file is given\n  WORDCRAFT_REGION    the paper and region to use instead of the system's (a tag such as en-US)\n\nExit status:\n  0  success\n  1  the command failed (for `convert --strict` and `render --strict`, a refusal; for `validate`, a verdict other than PASS)\n  2  usage error\n\nA process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.";
 
-/// WordCraft from the command line: convert, inspect, render, run commands, validate, serve MCP
+/// MOGA Texto from the command line: convert, inspect, render, run commands, validate, serve MCP
 #[derive(Parser, Debug)]
 #[command(name = "wordcraft-cli", version, propagate_version = true, arg_required_else_help = true, after_help = TOP_NOTES)]
 pub(crate) struct Cli {
@@ -68,10 +68,10 @@ pub(crate) enum Command {
     /// and `verdict` in `--json`).
     #[command(after_help = EXIT_STATUS)]
     Validate(ValidateArgs),
-    /// MCP server on stdio, through the open WordCraft window or a headless session
+    /// MCP server on stdio, through the open MOGA Texto window or a headless session
     ///
     /// While File › Options › Agents › Let AI agents use this window is on and the roots are the window's agent folders,
-    /// each tool call goes to the open window. While WordCraft is closed, `--when-closed` (or the Agents page's choice)
+    /// each tool call goes to the open window. While MOGA Texto is closed, `--when-closed` (or the Agents page's choice)
     /// decides: open it, work without a window, or ask to open it. Otherwise, and with `--headless`, a headless session
     /// runs in the roots, which are both required: the agent's commands read files only inside the read root and write
     /// them only inside the write root, links followed; the same folder may be both. With the suite's AI-MCP flag, AI
@@ -292,10 +292,10 @@ pub(crate) struct McpArgs {
     /// The folder the agent may write in (links followed)
     #[arg(long = "automation-write-root", value_name = "DIR", value_parser = folder)]
     pub(crate) write_root: Option<PathBuf>,
-    /// Work in a headless session in the roots, even while WordCraft's open window could take the calls
+    /// Work in a headless session in the roots, even while MOGA Texto's open window could take the calls
     #[arg(long)]
     pub(crate) headless: bool,
-    /// While WordCraft is closed: `launch` it, work `headless`, or `error` (the default asks)
+    /// While MOGA Texto is closed: `launch` it, work `headless`, or `error` (the default asks)
     #[arg(long = "when-closed", value_name = "launch|headless|error", value_parser = when_closed)]
     pub(crate) when_closed: Option<String>,
     /// The author of a headless session's tracked changes and comments

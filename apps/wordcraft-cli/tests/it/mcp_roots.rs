@@ -1,6 +1,6 @@
 //! Shared rule 18 (#7124): `wordcraft-cli mcp` refuses to start without both
 //! `--automation-read-root` and `--automation-write-root` unless the person lets agents into
-//! WordCraft's window (File › Options › Agents, or with the suite's AI-MCP flag the ArtCraft
+//! MOGA Texto's window (File › Options › Agents, or with the suite's AI-MCP flag the ArtCraft
 //! Launcher's switch), which confines them to its agent folder, takes the
 //! deprecated `--connect` with a note, and with both roots refuses files outside them, through the
 //! real binary. Each run gets its own suite flags, launcher folder and settings folder, so this
@@ -131,8 +131,8 @@ fn mcp_connect_is_a_deprecated_alias_of_plain_mcp() {
 }
 
 /// With the suite's AI-MCP flag: while the launcher's switch keeps agents out, `mcp` still needs
-/// both roots and says how to let agents in; once the launcher's list names WordCraft, plain `mcp`
-/// starts without roots and follows the closed-app choice (here: ask to open WordCraft).
+/// both roots and says how to let agents in; once the launcher's list names MOGA Texto, plain `mcp`
+/// starts without roots and follows the closed-app choice (here: ask to open MOGA Texto).
 #[test]
 fn with_the_flag_the_launcher_switch_lets_plain_mcp_start() {
     let folders = Folders::new("switch");
@@ -154,7 +154,7 @@ fn with_the_flag_the_launcher_switch_lets_plain_mcp_start() {
     assert!(stderr.contains("ArtCraft Launcher") && stderr.contains("--automation-read-root"), "{stderr}");
 
     let cli = s(Path::new(env!("CARGO_BIN_EXE_wordcraft-cli")));
-    let list = json!({"version": 1, "apps": [{"id": "wordcraft", "name": "WordCraft", "command": cli, "args": ["mcp"]}]});
+    let list = json!({"version": 1, "apps": [{"id": "wordcraft", "name": "MOGA Texto", "command": cli, "args": ["mcp"]}]});
     std::fs::write(launcher.join("apps.json"), list.to_string()).unwrap();
     let on = mcp_with(&[], &[ping, tool(2, "list_documents", json!({}))], &env);
     let stderr = String::from_utf8_lossy(&on.stderr);
@@ -218,7 +218,7 @@ writeRoot = '{0}'
     let other = mcp_with(&roots(&elsewhere), &[ping, tool(2, "list_documents", json!({}))], &env);
     let stderr = String::from_utf8_lossy(&other.stderr);
     assert!(other.status.success(), "stderr: {stderr}");
-    assert!(stderr.contains("aren't WordCraft's agent folders"), "{stderr}");
+    assert!(stderr.contains("aren't MOGA Texto's agent folders"), "{stderr}");
     let call = replies(&other).into_iter().find(|r| r["id"] == 2).expect("the tool call is answered");
     assert!(!call.to_string().contains("isn't running"), "other roots: headless, not the app: {call}");
 }

@@ -1177,7 +1177,7 @@ fn xml_doctype_classificationlabels_external_public_warns_while_system_errors() 
         doc.add_with_override(
             part,
             content_type,
-            format!(r#"<!DOCTYPE clbl:labelList PUBLIC "-//WordCraft//DTD Test//EN" "wordcraft-test.dtd">{xml}"#),
+            format!(r#"<!DOCTYPE clbl:labelList PUBLIC "-//MOGA Texto//DTD Test//EN" "wordcraft-test.dtd">{xml}"#),
         );
         doc.set("_rels/.rels", pkg_rels.clone());
         let report = validate(&doc);
@@ -1230,7 +1230,7 @@ fn xml_doctype_webextension_external_public_warns_while_system_errors() {
         doc.add_with_override(
             part,
             content_type,
-            format!(r#"<!DOCTYPE we:webextension PUBLIC "-//WordCraft//DTD Test//EN" "wordcraft-test.dtd">{xml}"#),
+            format!(r#"<!DOCTYPE we:webextension PUBLIC "-//MOGA Texto//DTD Test//EN" "wordcraft-test.dtd">{xml}"#),
         );
         link_webext(&mut doc);
         let report = validate(&doc);
@@ -1254,7 +1254,7 @@ fn xml_doctype_webextension_external_public_warns_while_system_errors() {
 #[test]
 fn xml_doctype_other_promoted_external_public_cells_grade_error_observed() {
     const REL_NS: &str = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
-    let rels_public = r#"<!DOCTYPE Relationships PUBLIC "-//WordCraft//DTD Test//EN" "wordcraft-test.dtd">"#;
+    let rels_public = r#"<!DOCTYPE Relationships PUBLIC "-//MOGA Texto//DTD Test//EN" "wordcraft-test.dtd">"#;
 
     // Other promoted part roles retain Error/ByConstruction under PUBLIC syntax (batch 3).
     for (part, content_type, root, rel_type, xml) in [
@@ -1275,7 +1275,7 @@ fn xml_doctype_other_promoted_external_public_cells_grade_error_observed() {
         ),
     ] {
         let mut doc = Doc::minimal();
-        doc.add_with_override(part, content_type, format!(r#"<!DOCTYPE {root} PUBLIC "-//WordCraft//DTD Test//EN" "wordcraft-test.dtd">{xml}"#));
+        doc.add_with_override(part, content_type, format!(r#"<!DOCTYPE {root} PUBLIC "-//MOGA Texto//DTD Test//EN" "wordcraft-test.dtd">{xml}"#));
         doc.set_doc_rels(&format!(r#"<Relationship Id="r1" Type="{rel_type}" Target="{}"/>"#, part.strip_prefix("word/").unwrap()));
         let report = validate(&doc);
         assert_eq!(report.verdict, Verdict::Fail, "{part} PUBLIC: {report:?}");

@@ -41,12 +41,12 @@ class NightlyMetadata(unittest.TestCase):
         for key in POLICY.ASSOCIATIONS:
             self.assertNotIn(key, rendered)
         self.assertNotEqual(rendered["CFBundleIdentifier"], stable["CFBundleIdentifier"])
-        self.assertEqual(rendered["CFBundleIdentifier"], "ai.storyteller.wordcraft.nightly")
-        self.assertEqual(rendered["CFBundleExecutable"], "WordCraft")
+        self.assertEqual(rendered["CFBundleIdentifier"], "ec.moga.texto.nightly")
+        self.assertEqual(rendered["CFBundleExecutable"], "MOGA Texto")
         self.assertEqual(rendered["WordCraftVersion"], VERSION)
         self.assertEqual(rendered["WordCraftBuildCommit"], COMMIT)
         self.assertTrue(VERSION.startswith(rendered["CFBundleVersion"] + "-nightly."))
-        # WordCraft's own Info.plist platform metadata survives the Nightly transform unchanged.
+        # MOGA Texto's own Info.plist platform metadata survives the Nightly transform unchanged.
         for key in ("LSMinimumSystemVersion", "NSHighResolutionCapable", "NSHumanReadableCopyright", "NSSupportsAutomaticGraphicsSwitching", "LSApplicationCategoryType"):
             self.assertEqual(rendered[key], stable[key])
         self.assertEqual(self.template.read_bytes(), prepared)

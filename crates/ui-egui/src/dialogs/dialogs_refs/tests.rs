@@ -66,7 +66,7 @@ fn caption_dialog_numbers_with_chapters() {
 }
 
 /// Delete Label drops the label the form deleted, not a custom label that the app took in (from
-/// another WordCraft process) after the form opened.
+/// another MOGA Texto process) after the form opened.
 #[test]
 fn delete_label_keeps_a_label_added_after_the_form_opened() {
     let mut a = app("A chart");

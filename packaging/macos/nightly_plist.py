@@ -17,7 +17,7 @@ from nightly_paths import OwnedBuildRoot
 
 MAX_TEMPLATE_BYTES = 256 * 1024
 
-IDENTIFIER = "ai.storyteller.wordcraft.nightly"
+IDENTIFIER = "ec.moga.texto.nightly"
 ASSOCIATIONS = ("CFBundleDocumentTypes", "CFBundleURLTypes", "UTExportedTypeDeclarations", "UTImportedTypeDeclarations")
 VERSION = re.compile(r"([0-9]+\.[0-9]+\.[0-9]+)-nightly\.([0-9]{8})\.[0-9]+\.[0-9]+\.g([0-9a-f]{12})\Z")
 
@@ -33,10 +33,10 @@ def render(template: bytes, version: str, commit: str) -> bytes:
     for key in ASSOCIATIONS:
         data.pop(key, None)
     data.update(
-        CFBundleDisplayName="WordCraft Nightly",
-        CFBundleName="WordCraft Nightly",
+        CFBundleDisplayName="MOGA Texto Nightly",
+        CFBundleName="MOGA Texto Nightly",
         CFBundleIdentifier=IDENTIFIER,
-        CFBundleExecutable="WordCraft",
+        CFBundleExecutable="MOGA Texto",
         CFBundleIconFile="wordcraft-nightly",
         CFBundleShortVersionString=match[1],
         CFBundleVersion=match[1],

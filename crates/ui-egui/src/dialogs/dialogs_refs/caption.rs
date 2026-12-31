@@ -241,7 +241,7 @@ impl WordForm for CaptionForm {
     }
 
     /// Every preference write of the Caption dialog: the last label after OK, and the custom labels
-    /// the form deleted with Delete Label (a label another WordCraft process added since the form
+    /// the form deleted with Delete Label (a label another MOGA Texto process added since the form
     /// opened stays).
     fn applied(&mut self, app: &mut WordApp, filed: Filed, _outcome: Result<&[Value], &str>) {
         match filed {
