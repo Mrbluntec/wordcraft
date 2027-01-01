@@ -1,0 +1,369 @@
+# Español de MOGA: textos que craft-i18n no trae en la revisión fijada en craft-i18n.rev.
+# construir.sh lo añade al final de locales/es/wordcraft.tsv. Formato: contexto <TAB> inglés <TAB> español.
+# Redactado a partir del sentido del texto inglés, sin copiar traducciones de otros programas.
+	*Bold* and _italic_ as real formatting	*Negrita* y _cursiva_ como formato real
+	<<Selection in document>>	<<Selección del documento>>
+	A window for “{name}” could not be opened, so that document has no window.	No se pudo abrir una ventana para «{name}», así que ese documento no tiene ventana.
+	Accept All Changes and Stop Tracking	Aceptar todos los cambios y detener el control
+	Accept and Move to Next	Aceptar y pasar al siguiente
+	Accessibility findings	Resultados de accesibilidad
+	Add a period with double-space	Añadir un punto con doble espacio
+	Add to AutoCorrect	Añadir a Autocorrección
+	Address part	Parte de la dirección
+	Address parts	Partes de la dirección
+	Adjust spaces when pasting after punctuation	Ajustar los espacios al pegar tras la puntuación
+	After	Después
+	Agents can't open or save files: there is no agent folder. Choose one below.	Los agentes no pueden abrir ni guardar archivos: no hay carpeta para agentes. Elige una abajo.
+	Agents can't open or save files: {error}	Los agentes no pueden abrir ni guardar archivos: {error}
+	An export is still in progress. Try again when it finishes.	Todavía hay una exportación en curso. Inténtalo de nuevo cuando termine.
+	Animation effects are turned off because the window is drawn using software rendering.	Los efectos de animación están desactivados porque la ventana se dibuja por software.
+	Applies the next time MOGA Texto starts.	Se aplica la próxima vez que se inicie MOGA Texto.
+	Applies to new and opened documents. Saved document zoom takes priority unless you override it.	Se aplica a los documentos nuevos y abiertos. El zoom guardado en el documento tiene prioridad, salvo que lo anules.
+	Apply to the whole document	Aplicar a todo el documento
+	Around	Alrededor
+	AutoCorrect Options…	Opciones de Autocorrección…
+	Automatically add words to list (First Letter)	Añadir palabras a la lista automáticamente (primera letra)
+	Automatically add words to list (INitial CAps)	Añadir palabras a la lista automáticamente (DOs MAyúsculas INiciales)
+	Automatically as you type	Automáticamente al escribir
+	Before	Antes
+	Booklets: duplex on the short edge. Blank pages are added at the end.	Folletos: doble cara por el borde corto. Se añaden páginas en blanco al final.
+	Bookmark:	Marcador:
+	Bookmarks	Marcadores
+	Built-in Heading styles	Estilos de título integrados
+	Built-in language data: {languages}	Datos de idioma integrados: {languages}
+	Bullet character	Carácter de viñeta
+	Cancel printing	Cancelar la impresión
+	Cancellation could not be confirmed here. The printer driver may still be processing the job. If it appears in the system's print queue, cancel it there.	Aquí no se pudo confirmar la cancelación. Puede que el controlador de la impresora siga procesando el trabajo. Si aparece en la cola de impresión del sistema, cancélalo allí.
+	Cap type	Tipo de extremo
+	Change to Level {n}	Cambiar al nivel {n}
+	Change to:	Cambiar a:
+	Change…	Cambiar…
+	Chart data	Datos del gráfico
+	Chart types	Tipos de gráfico
+	Check Again	Comprobar de nuevo
+	Check box	Casilla
+	Check for\nUpdates…	Buscar\nactualizaciones…
+	Check your browser for the font download page.	Consulta en el navegador la página de descarga de la fuente.
+	Choose a paper size from the selected printer.	Elige un tamaño de papel de la impresora seleccionada.
+	Choose an app to open the file with.	Elige una aplicación para abrir el archivo.
+	Choose date	Elegir fecha
+	Choose item	Elegir elemento
+	Citation Provider	Proveedor de citas
+	Close\nOutline View	Cerrar\nvista Esquema
+	Comment edits paused. Reopen the comment with the draft.	La edición de comentarios está en pausa. Vuelve a abrir el comentario con el borrador.
+	Comment on: {text}	Comentario sobre: {text}
+	Connection sites	Puntos de conexión
+	Content controls	Controles de contenido
+	Context Menu	Menú contextual
+	Contextual	Contextual
+	Copied the document path	Ruta del documento copiada
+	Copy path	Copiar ruta
+	Corporate Author	Autor corporativo
+	Could not open printer properties: {error}	No se pudieron abrir las propiedades de la impresora: {error}
+	Could not save the preferences: {error}	No se pudieron guardar las preferencias: {error}
+	Couldn't copy the document path.	No se pudo copiar la ruta del documento.
+	Couldn't get the list of languages: {error}	No se pudo obtener la lista de idiomas: {error}
+	Couldn't install: {error}	No se pudo instalar: {error}
+	Couldn't make a copy to open: {error}	No se pudo hacer una copia para abrirla: {error}
+	Couldn't remove: {error}	No se pudo quitar: {error}
+	Couldn't save {name}, so it is still open and nothing was lost: {error}	No se pudo guardar {name}, así que sigue abierto y no se ha perdido nada: {error}
+	Couldn't turn on downloading: {error}	No se pudo activar la descarga: {error}
+	Crop on the page works on unturned pictures: set Rotation to 0° first, or use the crop boxes	El recorte sobre la página funciona con imágenes sin girar: pon antes la rotación en 0° o usa los cuadros de recorte
+	Cross-reference text:	Texto de la referencia cruzada:
+	Current Document	Documento actual
+	Custom Properties	Propiedades personalizadas
+	Dash type	Tipo de guion
+	Default (field language)	Predeterminado (idioma del campo)
+	Default document zoom:	Zoom predeterminado del documento:
+	Default format saved.	Formato predeterminado guardado.
+	Default local file location:	Ubicación local predeterminada de los archivos:
+	Defaults were kept. Choose a date format to save new defaults.	Se han conservado los valores predeterminados. Elige un formato de fecha para guardar otros.
+	Define New Bullet…	Definir nueva viñeta…
+	Delete All Comments in Document	Eliminar todos los comentarios del documento
+	Delete All Resolved Comments	Eliminar todos los comentarios resueltos
+	Dictionary file:	Archivo de diccionario:
+	Discard recovery copy	Descartar la copia de recuperación
+	Discard the recovery copy of {name}?	¿Descartar la copia de recuperación de {name}?
+	Discretionary	Discrecionales
+	Display server:	Servidor gráfico:
+	Don't show this again	No volver a mostrar
+	Download the font. If it comes as a .zip file, unpack it.	Descarga la fuente. Si viene en un archivo .zip, descomprímelo.
+	Downloading {name}	Descargando {name}
+	Edit Chart Title	Editar título del gráfico
+	Edit Title…	Editar título…
+	Embedded file	Archivo incrustado
+	Equation frame	Marco de la ecuación
+	Equation options	Opciones de ecuación
+	Exit Focus	Salir del modo de concentración
+	Exit Focus (Esc)	Salir del modo de concentración (Esc)
+	Expand Selection	Ampliar la selección
+	Export copy	Exportar copia
+	Export radio choices	Exportar botones de opción
+	Field Code	Código de campo
+	Field codes	Códigos de campo
+	File not found	No se encontró el archivo
+	Find “{text}” in the document	Buscar «{text}» en el documento
+	Fit\nOne Page	Ajustar a\nuna página
+	Fonts come with licence terms. Read the publisher's terms on the download page: following them is up to you.	Las fuentes tienen condiciones de licencia. Lee las del editor en la página de descarga: cumplirlas es cosa tuya.
+	For which item:	Para qué elemento:
+	Frames and effects	Marcos y efectos
+	Get the Missing Fonts	Obtener las fuentes que faltan
+	Get the Missing Fonts…	Obtener las fuentes que faltan…
+	Getting the list of languages…	Obteniendo la lista de idiomas…
+	Glow opacity	Opacidad del resplandor
+	Glow size	Tamaño del resplandor
+	Gujarati	Guyaratí
+	Hidden text is not shown unless you display it.	El texto oculto no se muestra a menos que lo actives.
+	Highlighter off	Resaltador desactivado
+	Highlighter off: {error}	Resaltador desactivado: {error}
+	Historical	Históricas
+	Hunspell .aff and .dic files here (pl_PL, pt_BR, it_IT, hr_HR, tr_TR) are used before the system's.\nAn installed Language pack is used after this folder.	Los archivos .aff y .dic de Hunspell de esta carpeta (pl_PL, pt_BR, it_IT, hr_HR, tr_TR) se usan antes que los del sistema.\nUn paquete de idioma instalado se usa después de esta carpeta.
+	Ignore Once	Omitir una vez
+	Imported 1 source	Se ha importado 1 fuente bibliográfica
+	Imported {n} sources	Se han importado {n} fuentes bibliográficas
+	Indent from left	Sangría desde la izquierda
+	Insert reference to:	Insertar referencia a:
+	Inserted	Inserción
+	Install	Instalar
+	Install ({size})	Instalar ({size})
+	Installed	Instalada
+	Installing turns on downloading of fonts and Language packs from GitHub.	Al instalar se activa la descarga de fuentes y paquetes de idioma desde GitHub.
+	Installing… {percent}%	Instalando… {percent} %
+	Invalid date format. Default was not changed.	Formato de fecha no válido. No se ha cambiado el predeterminado.
+	Inverse	Inversa
+	Its licence limits who may use it: read the terms first.	Su licencia limita quién puede usarla: lee antes las condiciones.
+	Language data	Datos de idioma
+	Language packs aren't available in the browser.	Los paquetes de idioma no están disponibles en el navegador.
+	Language packs come from a test source: {source}	Los paquetes de idioma vienen de un origen de pruebas: {source}
+	Language packs need the font store folder, and there is none on this computer.	Los paquetes de idioma necesitan la carpeta del almacén de fuentes, y en este ordenador no existe.
+	Languages	Idiomas
+	Lasso selection	Selección con lazo
+	Layout & Properties	Diseño y propiedades
+	Let AI agents use this window	Permitir que los agentes de IA usen esta ventana
+	Licence: {licence}. Source: {source}	Licencia: {licence}. Origen: {source}
+	Linux display server	Servidor de pantalla de Linux
+	Macro name:	Nombre de la macro:
+	Mark the whole document as:	Marcar todo el documento como:
+	Markdown	Markdown
+	Markdown Source	Código Markdown
+	Markdown Source takes up to 2 MB of text	El código Markdown admite hasta 2 MB de texto
+	Missing fonts	Fuentes que faltan
+	More options	Más opciones
+	Mouse wheel scroll speed:	Velocidad de desplazamiento de la rueda del ratón:
+	Navigation views	Vistas de navegación
+	Next sheet	Hoja siguiente
+	No line	Sin línea
+	No new sources in that file	No hay fuentes bibliográficas nuevas en ese archivo
+	None of the fonts this document is missing can be downloaded free of charge from their publisher.	Ninguna de las fuentes que le faltan a este documento se puede descargar gratis de su editor.
+	Not in Dictionary	No está en el diccionario
+	Not installed — shown as	No instalada; se muestra como
+	Not set: the system's choice	Sin definir: lo que elija el sistema
+	Nothing of this type in the document.	No hay nada de este tipo en el documento.
+	Number of columns	Número de columnas
+	Number of rows	Número de filas
+	Object frame	Marco del objeto
+	Old menu keys	Teclas de los menús antiguos
+	On X11, the touchpad follows the mouse wheel speed.	En X11, el panel táctil sigue la velocidad de la rueda del ratón.
+	On: words pasted right after . ! or ? get the missing space in front of them. Turn it off to paste code, addresses or data exactly as copied.	Activado: las palabras pegadas justo después de . ! o ? reciben delante el espacio que falta. Desactívalo para pegar código, direcciones o datos exactamente como se copiaron.
+	Only text properties can be changed.	Solo se pueden cambiar las propiedades de texto.
+	Only you can change these settings: a click or key an automation client sends doesn't count.	Solo tú puedes cambiar estos ajustes: no cuenta un clic ni una tecla que envíe un cliente de automatización.
+	Only you can turn on downloading: click the button yourself. Agents can install once it is on.	Solo tú puedes activar la descarga: haz clic en el botón. Una vez activada, los agentes pueden instalar.
+	Open With shows your system's list of apps to choose from. Save As saves a copy.	Abrir con muestra la lista de aplicaciones de tu sistema. Guardar como guarda una copia.
+	Open With…	Abrir con…
+	Open, and Save As for a document you have not saved yet, start in this folder.	Abrir, y Guardar como en un documento que aún no has guardado, empiezan en esta carpeta.
+	Opening embedded files isn't available on this system yet. Save a copy instead.	En este sistema aún no se pueden abrir archivos incrustados. Guarda una copia.
+	Opening embedded files isn't available on this system yet. You can save a copy.	En este sistema aún no se pueden abrir archivos incrustados. Puedes guardar una copia.
+	Or install it for every app: copy the font files to the .local/share/fonts folder in your home folder, then restart MOGA Texto.	O instálala para todas las aplicaciones: copia los archivos de la fuente en la carpeta .local/share/fonts de tu carpeta personal y reinicia MOGA Texto.
+	Or install it for every app: double-click each font file and choose Install in Font Book, then restart MOGA Texto.	O instálala para todas las aplicaciones: haz doble clic en cada archivo de la fuente, elige Instalar en Catálogo Tipográfico y reinicia MOGA Texto.
+	Or install it for every app: select the font files, right-click and choose Install, then restart MOGA Texto.	O instálala para todas las aplicaciones: selecciona los archivos de la fuente, haz clic derecho, elige Instalar y reinicia MOGA Texto.
+	Order	Orden
+	Override zoom saved in documents	Anular el zoom guardado en los documentos
+	Own name and code	Nombre y código propios
+	PAGE · NUMPAGES · DATE \\@ "MMMM d, yyyy" · AUTHOR · TITLE · SEQ Figure	PAGE · NUMPAGES · DATE \\@ "MMMM d, yyyy" · AUTHOR · TITLE · SEQ Figure
+	Page color	Color de página
+	Pages in the range	Páginas del intervalo
+	Pages per sheet	Páginas por hoja
+	Paragraph\nTools	Herramientas\nde párrafo
+	Paragraph Tools	Herramientas de párrafo
+	Pick a template on the desktop app	Elige una plantilla en la aplicación de escritorio
+	Pick the font files:	Elige los archivos de la fuente:
+	Picked objects	Objetos elegidos
+	Picture border	Borde de imagen
+	Picture source	Origen de la imagen
+	Preferred width	Ancho preferido
+	Previous sheet	Hoja anterior
+	Printer Properties…	Propiedades de la impresora…
+	Printing cancelled. Nothing was sent to the printer.	Impresión cancelada. No se ha enviado nada a la impresora.
+	Property names are 1–{max} characters.	Los nombres de propiedad tienen entre 1 y {max} caracteres.
+	Property values are at most {max} bytes.	Los valores de propiedad ocupan como máximo {max} bytes.
+	Provider	Proveedor
+	Put the caret in a table first.	Coloca primero el cursor en una tabla.
+	Radio choice	Botón de opción
+	Radio choices will become locked labels in the Word copy.	Los botones de opción pasarán a ser etiquetas bloqueadas en la copia de Word.
+	Recipients	Destinatarios
+	Reclaim	Recuperar espacio
+	Reclaim temporary save backups	Recuperar el espacio de las copias temporales de guardado
+	Reclaim temporary save backups?	¿Recuperar el espacio de las copias temporales de guardado?
+	Record	Grabar
+	Records	Registros
+	Record…	Grabar…
+	Reference type:	Tipo de referencia:
+	Reject All Changes and Stop Tracking	Rechazar todos los cambios y detener el control
+	Reject and Move to Next	Rechazar y pasar al siguiente
+	Removed {count} documents from the recent list	Se han quitado {count} documentos de la lista de recientes
+	Removed {name} from the recent list	Se ha quitado {name} de la lista de recientes
+	Reopen this comment to recover its draft.	Vuelve a abrir este comentario para recuperar su borrador.
+	Repeated word	Palabra repetida
+	Restart to Update	Reiniciar para actualizar
+	Row height is	La altura de la fila es
+	Save as ODT to keep the radio groups editable.	Guarda como ODT para que los grupos de botones de opción sigan siendo editables.
+	Saved {path}	Se guardó {path}
+	Saved. Edits in the formatted view meant writing the Markdown out again, so its own layout wasn't kept.	Guardado. Las ediciones en la vista con formato obligaron a reescribir el Markdown, así que no se ha conservado su disposición original.
+	Scale to paper size	Escalar al tamaño del papel
+	Screen only. Document backgrounds, printing and exports keep their colours. Dark page and explicit Read Mode colours take precedence.	Solo en pantalla. Los fondos del documento, la impresión y las exportaciones conservan sus colores. Tienen prioridad la página oscura y los colores elegidos en el modo de lectura.
+	Screen only. Subpixel smoothing makes the edges of page text finer sideways, with faint colour in them, and takes longer to draw. Printing and exports are unchanged.	Solo en pantalla. El suavizado de subpíxeles afina en horizontal los bordes del texto de la página, con un leve color, y tarda más en dibujarse. La impresión y las exportaciones no cambian.
+	Screen paper color:	Color del papel en pantalla:
+	Screen text smoothing:	Suavizado del texto en pantalla:
+	Scrolling	Desplazamiento
+	Select a property to change.	Selecciona una propiedad para cambiarla.
+	Select a shape, text box or drawing canvas to format it.	Selecciona una forma, un cuadro de texto o un lienzo de dibujo para darle formato.
+	Separate text with	Separar el texto con
+	Sepia	Sepia
+	Set left- and first-indent with tabs and backspaces	Ajustar la sangría izquierda y de primera línea con tabulaciones y retrocesos
+	Set the colors in the Text Pane to use custom colors.	Define los colores en el panel de texto para usar colores personalizados.
+	Shadow angle	Ángulo de la sombra
+	Shadow blur	Desenfoque de la sombra
+	Shadow distance	Distancia de la sombra
+	Shadow opacity	Opacidad de la sombra
+	Shape color	Color de la forma
+	Sheet {page} of {pages}	Hoja {page} de {pages}
+	Sheets	Hojas
+	Show {row}	Mostrar {row}
+	Shown as {fonts} · {publisher}	Se muestra como {fonts} · {publisher}
+	Shown in substitute fonts. Click for details.	Se muestra con fuentes sustitutas. Haz clic para ver los detalles.
+	Skip blank paragraphs	Omitir los párrafos en blanco
+	Solid line	Línea continua
+	Sort Paragraphs	Ordenar párrafos
+	Source code: github.com/Mrbluntec/wordcraft	Código fuente: github.com/Mrbluntec/wordcraft
+	Spanish (Latin America)	Español (Latinoamérica)
+	Spanish (Uruguay)	Español (Uruguay)
+	Specify height	Indica la altura
+	Status bar	Barra de estado
+	Status bar count:	Recuento en la barra de estado:
+	Status count	Recuento de estado
+	Stop Recording	Detener grabación
+	Stop color	Color del punto
+	Stop recording first	Detén primero la grabación
+	Style Color	Color del estilo
+	Style Sets	Conjuntos de estilos
+	Suggestions	Sugerencias
+	Symbol…	Símbolo…
+	Table direction	Dirección de la tabla
+	Table gridlines	Líneas de cuadrícula de la tabla
+	Table styles are edited from Table Design.	Los estilos de tabla se editan desde Diseño de tabla.
+	Task Panes	Paneles de tareas
+	Tell me when a document's missing fonts can be downloaded	Avisarme cuando se puedan descargar las fuentes que le faltan a un documento
+	Template	Plantilla
+	Text Size	Tamaño del texto
+	Text Width	Anchura del texto
+	Text box frame	Marco del cuadro de texto
+	Text cursor	Cursor de texto
+	Text direction	Dirección del texto
+	Text in a missing font is shown in another font, so it may not look as it was written. The downloads are free of charge.	El texto en una fuente que falta se muestra con otra, así que puede no verse como se escribió. Las descargas son gratuitas.
+	Text properties only: Word's number, date and yes-no types aren't offered.	Solo propiedades de texto: no se ofrecen los tipos número, fecha y sí o no de Word.
+	Text wrapping	Ajuste del texto
+	That is an open document. Choose another name for the embedded file.	Ese documento está abierto. Elige otro nombre para el archivo incrustado.
+	That place is no longer in the document.	Ese lugar ya no está en el documento.
+	The comment was removed. Its draft could not be saved.	El comentario se ha quitado. No se pudo guardar su borrador.
+	The document changed while the file dialog was open.	El documento cambió mientras el cuadro de diálogo de archivos estaba abierto.
+	The document changed. Choose Export again to confirm the current document.	El documento ha cambiado. Vuelve a elegir Exportar para confirmar el documento actual.
+	The document is no longer on the recent list.	El documento ya no está en la lista de recientes.
+	The document or selection changed. Check again to continue.	El documento o la selección ha cambiado. Comprueba de nuevo para continuar.
+	The driver did not return settings for the selected printer.	El controlador no ha devuelto los ajustes de la impresora seleccionada.
+	The number must be a divisor of {max}.	El número debe ser un divisor de {max}.
+	The picture on the clipboard couldn't be read: {error}	No se pudo leer la imagen del portapapeles: {error}
+	The preview could not be drawn	No se pudo dibujar la vista previa
+	The selection changed before the embedded file could be saved. Select the object and try again.	La selección cambió antes de que se pudiera guardar el archivo incrustado. Selecciona el objeto e inténtalo de nuevo.
+	The selection changed while this dialog was open. Cancel, select the paragraphs and sort again.	La selección cambió mientras este cuadro de diálogo estaba abierto. Cancela, selecciona los párrafos y ordena de nuevo.
+	The selection changed while this dialog was open. Cancel, then choose Edit Title again.	La selección cambió mientras este cuadro de diálogo estaba abierto. Cancela y elige Editar título de nuevo.
+	The spelling and grammar check is complete.	La revisión ortográfica y gramatical ha terminado.
+	The spelling and hyphenation data MOGA Texto uses, and their licences.	Los datos de ortografía y separación de sílabas que usa MOGA Texto, y sus licencias.
+	The spelling dictionary for {language} couldn't be read, so it isn't checked. File: {file}. Reason: {reason}	No se pudo leer el diccionario ortográfico de {language}, así que no se revisa. Archivo: {file}. Motivo: {reason}
+	Then add it to MOGA Texto	Después, añádela a MOGA Texto
+	There are no macros yet. Record one to add it here.	Aún no hay macros. Graba una para añadirla aquí.
+	This cannot be undone. Your original file stays unchanged.	Esto no se puede deshacer. Tu archivo original no cambia.
+	This comment is resolved. Reopen it to save the draft.	Este comentario está resuelto. Vuelve a abrirlo para guardar el borrador.
+	This document has content Markdown can't hold. Changing the text here removes it; one Undo afterwards brings it back.	Este documento tiene contenido que Markdown no puede guardar. Si cambias el texto aquí, se quita; un solo Deshacer lo recupera.
+	This document has no custom properties.	Este documento no tiene propiedades personalizadas.
+	This kind of file can only be saved, not opened from the document.	Este tipo de archivo solo se puede guardar, no abrir desde el documento.
+	This link is not a valid web or email address	Este enlace no es una dirección web o de correo válida
+	This object holds {name}.	Este objeto contiene {name}.
+	Touchpad scroll speed:	Velocidad de desplazamiento del panel táctil:
+	Turning object	Girando el objeto
+	Type a page number, or +2 / -1.	Escribe un número de página, o +2 / -1.
+	Type a size in any unit, such as 3 cm or 300 px.	Escribe un tamaño en cualquier unidad, como 3 cm o 300 px.
+	Unicode	Unicode
+	Update check is not supported in the web browser.	La búsqueda de actualizaciones no está disponible en el navegador web.
+	Update ready. Choose Restart to Update on the status bar.	Actualización lista. Elige Reiniciar para actualizar en la barra de estado.
+	Updates are off in this window: MOGA Texto was started with another program's AppImage settings. Start MOGA Texto from its own menu entry to update it.	Las actualizaciones están desactivadas en esta ventana: MOGA Texto se inició con los ajustes de AppImage de otro programa. Inícialo desde su propia entrada del menú para actualizarlo.
+	Use a key combination with Ctrl, Alt or a function key.	Usa una combinación de teclas con Ctrl, Alt o una tecla de función.
+	Use document zoom	Usar el zoom del documento
+	Vertical alignment	Alineación vertical
+	View and edit the document's custom properties.	Ver y editar las propiedades personalizadas del documento.
+	Wait for the print job to finish submitting before closing.	Espera a que el trabajo de impresión termine de enviarse antes de cerrar.
+	Word template	Plantilla de Word
+	You can also right-click the count in the status bar to change it.	También puedes hacer clic derecho en el recuento de la barra de estado para cambiarlo.
+	Zoom to	Zoom a
+	set your name in File › Options	indica tu nombre en Archivo › Opciones
+	{chars} characters	{chars} caracteres
+	{chars} characters (no spaces)	{chars} caracteres (sin espacios)
+	{count} previous versions kept beside your documents will be deleted permanently. The saved documents themselves are not touched.	Se eliminarán definitivamente {count} versiones anteriores guardadas junto a tus documentos. Los documentos guardados no se tocan.
+	{field}, record {n}	{field}, registro {n}
+	{language} (dictionary unreadable)	{language} (diccionario ilegible)
+	{language} proofing isn't installed.	La revisión de {language} no está instalada.
+	{language}: {file} (unreadable: {reason})	{language}: {file} (ilegible: {reason})
+	{name} (embedded)	{name} (incrustado)
+	{name} options	Opciones de {name}
+	{n} characters	{n} caracteres
+	{n} pt and above	{n} pt y más
+	{selected} of {chars} characters	{selected} de {chars} caracteres
+	{selected} of {chars} characters (no spaces)	{selected} de {chars} caracteres (sin espacios)
+	{status} (not compared: {items})	{status} (sin comparar: {items})
+	A custom-word dictionary file (.dic or plain text) used in conjunction with the main dictionary. Empty uses custom-dictionary.txt.	Un archivo de diccionario de palabras propias (.dic o texto sin formato) que se usa junto con el diccionario principal. Si se deja vacío, se usa custom-dictionary.txt.
+	AI apps on this computer connect through `wordcraft-cli mcp` given MOGA Texto's agent folders as its roots (Documents/ArtCraft/Agents/MOGA Texto, unless MOGA Texto's settings file names others), and open and save files only there.	Las aplicaciones de IA de este ordenador se conectan mediante `wordcraft-cli mcp`, con las carpetas de agentes de MOGA Texto como raíces (Documents/ArtCraft/Agents/MOGA Texto, salvo que el archivo de ajustes de MOGA Texto indique otras), y solo abren y guardan archivos ahí.
+	Couldn't show the app chooser ({error}). Use Save As instead.	No se pudo mostrar el selector de aplicaciones ({error}). Usa Guardar como.
+
+# Textos que craft-i18n trae en «usted», pasados a «tú».
+	Choose a command	Elige un comando
+	Choose a shortcut	Elige un método abreviado
+	Choose the sheet that holds the recipients.	Elige la hoja que contiene los destinatarios.
+	Click the empty text box the text should continue in (Esc cancels)	Haz clic en el cuadro de texto vacío donde debe continuar el texto (Esc cancela)
+	Describe what this object shows, for people who can't see it.	Describe lo que muestra este objeto para quienes no pueden verlo.
+	Describe what this table shows, for people who can't see it.	Describe lo que muestra esta tabla para quienes no pueden verla.
+	leave the equation first	sal primero de la ecuación
+	Not linked: click a text box	Sin vincular: haz clic en un cuadro de texto
+	Old menu keys: Alt, {keys}. Keep typing, or press Esc to cancel.	Teclas de menú antiguas: Alt, {keys}. Sigue escribiendo o pulsa Esc para cancelar.
+	Open a document first	Abre primero un documento
+	Pick a custom group (New Group makes one)	Elige un grupo personalizado (Nuevo grupo crea uno)
+	Press a key combination	Pulsa una combinación de teclas
+	Put the caret in a content control first.	Coloca primero el cursor en un control de contenido.
+	Select a picture first.	Selecciona primero una imagen.
+	select a chart first	selecciona primero un gráfico
+	select a connector first	selecciona primero un conector
+	select a drawing canvas first	selecciona primero un lienzo de dibujo
+	select a floating picture or shape first	selecciona primero una imagen o forma flotante
+	select a group first	selecciona primero un grupo
+	select a picture first	selecciona primero una imagen
+	select a picture or shape first	selecciona primero una imagen o forma
+	Select a picture, shape, chart or table to describe it.	Selecciona una imagen, forma, gráfico o tabla para describirlo.
+	select a shape first	selecciona primero una forma
+	Select a shape, text box or drawing canvas to format its fill.	Selecciona una forma, un cuadro de texto o un lienzo de dibujo para dar formato a su relleno.
+	select a SmartArt graphic first	selecciona primero un gráfico SmartArt
+	select a text box first	selecciona primero un cuadro de texto
+	select a text box linked to another first	selecciona primero un cuadro de texto vinculado a otro
+	select recipients first	selecciona primero los destinatarios
+	select two or more pictures or shapes first (Shift+click)	selecciona primero dos o más imágenes o formas (Mayús+clic)
+	Templates you save in your templates folder show up here.	Las plantillas que guardes en tu carpeta de plantillas aparecen aquí.
+	The margins don't fit on a page this size; make the margins smaller first.	Los márgenes no caben en una página de este tamaño; reduce primero los márgenes.
+	this text box is already linked: break the link first	este cuadro de texto ya está vinculado: quita primero el vínculo
+	Use the browser's full screen (F11)	Usa la pantalla completa del navegador (F11)

@@ -21,5 +21,10 @@ pub fn parse(text: &str) -> craft_flow::Flow {
 }
 
 pub fn export(doc: &Document) -> Result<String, String> {
-    Ok(craft_latex::export(&to_shared(doc)?))
+    // The shared writer names the original app in its first line, a comment.
+    Ok(craft_latex::export(&to_shared(doc)?).replacen(
+        "% Written by WordCraft (https://getartcraft.com/apps/wordcraft).",
+        "% Written by MOGA Texto.",
+        1,
+    ))
 }
