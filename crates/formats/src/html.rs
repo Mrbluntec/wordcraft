@@ -26,7 +26,12 @@ pub fn import_on(html: &str, images: ImageLoader<'_>, page: &SectionProps) -> Re
 }
 
 pub fn export(doc: &Document) -> Result<String, String> {
-    Ok(craft_html::doc::export(&to_shared(doc)?))
+    // The shared writer names the original app as the page's generator.
+    Ok(craft_html::doc::export(&to_shared(doc)?).replacen(
+        "<meta name=\"generator\" content=\"WordCraft\">",
+        "<meta name=\"generator\" content=\"MOGA Texto\">",
+        1,
+    ))
 }
 
 pub fn export_fragment(doc: &Document) -> Result<String, String> {
