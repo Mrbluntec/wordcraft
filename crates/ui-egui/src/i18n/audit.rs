@@ -390,7 +390,7 @@ fn runtime_data_is_exempt_and_wording_is_not() {
         let drawn = wordcraft_engine::cmd::insert::format_date_at_in(picture, None, now, offset);
         assert!(exempt.allows(&app, &drawn), "{drawn:?} is the clock");
     }
-    assert!(exempt.allows(&app, "https://github.com/storytold/wordcraft/releases"));
+    assert!(exempt.allows(&app, "https://github.com/Mrbluntec/wordcraft/releases"));
     assert!(!exempt.allows(&app, "Download the newest release"), "an unwrapped sentence is reported");
     // Only a raw diagnostic is filtered during collection. Removing a translated label can
     // expose the same prefix in application text that still needs translation.

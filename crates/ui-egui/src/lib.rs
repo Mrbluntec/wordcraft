@@ -9,6 +9,10 @@
 /// prompt shows both, and an AppImage's menu entry gets the icon.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
+    name: "MOGA Texto",
+    repo: "Mrbluntec/wordcraft",
+    developer: "MOGA",
+    bundle_id_override: Some("ec.moga.texto"),
     icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ec.moga.texto.png")),
     accent: Some([0x3f, 0x5f, 0xe0]),
     ..craft::update::suite::WORDCRAFT
