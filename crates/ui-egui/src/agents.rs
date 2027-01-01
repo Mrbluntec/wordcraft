@@ -37,8 +37,10 @@ use crate::{WordApp, i18n};
 
 /// The id the ArtCraft Launcher's app list names MOGA Texto by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "wordcraft";
-/// MOGA Texto's name in its default agent folder, `Documents/ArtCraft/Agents/MOGA Texto`.
+/// MOGA Texto's name in its default agent folder, `Documents/ArtCraft/Agents/MOGA-Texto`.
 pub const AGENT_APP_NAME: &str = "MOGA Texto";
+/// The default agent folder: a plain ASCII name, which `default_folder` requires.
+pub const AGENT_FOLDER_NAME: &str = "MOGA-Texto";
 /// The settings section and Options page the agent settings live in.
 pub const PAGE: &str = "integrations";
 
@@ -56,7 +58,7 @@ impl Agents {
     /// Agents through `link` while `switch` lets them in. A link the launch options started
     /// (`AgentLink::from_launch`) keeps serving whatever the switch says.
     pub fn new(link: AgentLink, switch: AgentSwitch) -> Self {
-        Self { link, switch, default_folder: craft::control::agents::default_folder(AGENT_APP_NAME), roots: None }
+        Self { link, switch, default_folder: craft::control::agents::default_folder(AGENT_FOLDER_NAME), roots: None }
     }
 
     /// `folder` replaces the default agent folder, so a test doesn't touch the person's Documents.
@@ -231,7 +233,7 @@ fn only_revoked(current: &Integrations, next: &Integrations) -> Integrations {
 fn consent_rows(on: &mut bool, ui: &mut egui::Ui, status: &AgentLinkStatus) {
     let saved = *on;
     Checkbox::new(Bind::bound(on)).label(Label::from(tl!("Let AI agents use this window"))).show(ui);
-    Text::new(tl!("AI apps on this computer connect through `wordcraft-cli mcp` given MOGA Texto's agent folders as its roots (Documents/ArtCraft/Agents/MOGA Texto, unless MOGA Texto's settings file names others), and open and save files only there."))
+    Text::new(tl!("AI apps on this computer connect through `wordcraft-cli mcp` given MOGA Texto's agent folders as its roots (Documents/ArtCraft/Agents/MOGA-Texto, unless MOGA Texto's settings file names others), and open and save files only there."))
         .shade(Shade::Muted)
         .show(ui);
     if !saved {

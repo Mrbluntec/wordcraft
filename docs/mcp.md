@@ -27,17 +27,17 @@ Agents work in the MOGA Texto window you have open: you see the document change,
    looks at it when it starts: turned on after the agent tool started `mcp`, it takes effect once
    the agent tool restarts `mcp`.
 2. Register `mcp` with the window's agent folders as both roots (see the agent folders below; the
-   default is `Documents/ArtCraft/Agents/MOGA Texto`, which must exist: MOGA Texto makes it when
+   default is `Documents/ArtCraft/Agents/MOGA-Texto`, which must exist: MOGA Texto makes it when
    agents are first let in):
 
    ```sh
-   /abs/path/target/release/wordcraft-cli mcp --automation-read-root ~/Documents/ArtCraft/Agents/MOGA Texto --automation-write-root ~/Documents/ArtCraft/Agents/MOGA Texto
+   /abs/path/target/release/wordcraft-cli mcp --automation-read-root ~/Documents/ArtCraft/Agents/MOGA-Texto --automation-write-root ~/Documents/ArtCraft/Agents/MOGA-Texto
    ```
 
    ```json
    {"mcpServers": {"wordcraft": {"command": "/abs/path/target/release/wordcraft-cli",
-     "args": ["mcp", "--automation-read-root", "/home/you/Documents/ArtCraft/Agents/MOGA Texto",
-              "--automation-write-root", "/home/you/Documents/ArtCraft/Agents/MOGA Texto"]}}}
+     "args": ["mcp", "--automation-read-root", "/home/you/Documents/ArtCraft/Agents/MOGA-Texto",
+              "--automation-write-root", "/home/you/Documents/ArtCraft/Agents/MOGA-Texto"]}}}
    ```
 
    `mcp` never starts without both roots (shared rule 18), and it sends calls to the window only
@@ -59,7 +59,7 @@ While agents may use the window:
   no token. It signs in with the challenge handshake: the window proves it holds the token before
   anything derived from the token is sent.
 - What agents do in the window reads and writes only in the **agent folders**: by default
-  `Documents/ArtCraft/Agents/MOGA Texto` (made when first used), or `readRoot` and `writeRoot` in the
+  `Documents/ArtCraft/Agents/MOGA-Texto` (made when first used), or `readRoot` and `writeRoot` in the
   `[integrations]` section of the settings file. That covers their commands, the screenshots they
   save, and the keys and clicks they send: an agent's Ctrl+S on a document saved elsewhere is
   refused, the person's own is not. The `agent_folders` tool tells an agent where they are. Agents

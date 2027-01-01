@@ -35,6 +35,8 @@ pub use craft::control::agents::AgentFolders;
 pub const LAUNCHER_APP_ID: &str = "wordcraft";
 /// The app's name in messages and in its default agent folder.
 pub const APP_NAME: &str = "MOGA Texto";
+/// The default agent folder: a plain ASCII name, which `default_folder` requires.
+pub const AGENT_FOLDER_NAME: &str = "MOGA-Texto";
 /// The desktop app's file name beside the CLI (without `.exe`).
 const APP_EXE: &str = "wordcraft";
 
@@ -148,7 +150,7 @@ pub struct LiveConfig {
     /// Whether the person lets agents use the app now, given the saved `connect_agents`
     /// ([`agents_allowed_now`]); tests replace it.
     pub allowed: fn(bool) -> bool,
-    /// The folder agents use when the person chose none: `Documents/ArtCraft/Agents/MOGA Texto`;
+    /// The folder agents use when the person chose none: `Documents/ArtCraft/Agents/MOGA-Texto`;
     /// tests replace it.
     pub default_folder: Option<PathBuf>,
     /// Whether calls to the window carry the roots ([`AGENT_ROOTS`]), so the window runs them only
@@ -171,7 +173,7 @@ impl LiveConfig {
             launch: None,
             launch_timeout: agents::LAUNCH_TIMEOUT,
             allowed: agents_allowed_now,
-            default_folder: craft::control::agents::default_folder(APP_NAME),
+            default_folder: craft::control::agents::default_folder(AGENT_FOLDER_NAME),
             bind_roots: true,
         }
     }
@@ -326,3 +328,13 @@ pub fn launcher(cli: &Path) -> Option<LaunchFn> {
 #[cfg(test)]
 #[path = "live/tests.rs"]
 mod tests;
+
+#[cfg(test)]
+mod agent_folder_tests {
+    /// The default folder takes plain ASCII names only, and the app's name has a space.
+    #[test]
+    fn the_default_agent_folder_takes_the_folder_name() {
+        let folder = craft::control::agents::default_folder(super::AGENT_FOLDER_NAME);
+        assert!(folder.is_some_and(|folder| folder.ends_with("ArtCraft/Agents/MOGA-Texto")));
+    }
+}

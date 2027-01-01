@@ -366,7 +366,7 @@ const MCP_NEEDS_ROOTS_OR_AGENTS: &str = "mcp: give both --automation-read-root D
 const MCP_NEEDS_ROOTS_OR_CONSENT: &str = "mcp: give both --automation-read-root DIR and --automation-write-root DIR: an agent's \
      commands may read only inside the read root and write only inside the write root (the same folder may be both). To work in \
      MOGA Texto's open window, turn on File › Options › Agents › Let AI agents use this window and give its agent folders \
-     (Documents/ArtCraft/Agents/MOGA Texto by default) as both roots";
+     (Documents/ArtCraft/Agents/MOGA-Texto by default) as both roots";
 
 /// `--connect HOST:PORT`, from before `mcp` found the window by itself: kept for one release,
 /// ignored with this note on stderr, then removed.

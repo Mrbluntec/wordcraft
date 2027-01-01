@@ -33,7 +33,7 @@ impl Folder {
     }
 
     fn agent_folder(&self) -> PathBuf {
-        self.0.join("Agents").join("MOGA Texto")
+        self.0.join("Agents").join("MOGA-Texto")
     }
 }
 
@@ -89,7 +89,7 @@ fn the_launcher_switch_starts_and_stops_the_agent_link() {
     assert!(on.is_some() && app.control.is_some(), "on in the launcher: the link serves");
     assert!(dir.settings().join(CONNECTION_FILE).is_file(), "and says where");
     let roots = app.agent_roots().expect("agent requests are confined");
-    assert!(roots.write_root().is_some_and(|root| root.ends_with("MOGA Texto")), "to the agent folder");
+    assert!(roots.write_root().is_some_and(|root| root.ends_with("MOGA-Texto")), "to the agent folder");
     app.sync_agents(&ctx);
     assert_eq!(port(&app), on, "no change, no restart");
     assert_eq!(app.agent_link_json()["port"], json!(on));
@@ -124,7 +124,7 @@ fn without_the_flag_the_persons_consent_starts_and_stops_the_agent_link() {
     assert!(port(&app).is_some() && app.control.is_some(), "let in: the link serves");
     assert!(find_window(&dir.settings(), "MOGA Texto").unwrap().is_some(), "and `wordcraft-cli mcp` finds it");
     let roots = app.agent_roots().expect("agent requests are confined");
-    assert!(roots.write_root().is_some_and(|root| root.ends_with("MOGA Texto")), "to the agent folder");
+    assert!(roots.write_root().is_some_and(|root| root.ends_with("MOGA-Texto")), "to the agent folder");
 
     app.ui.integrations.connect_agents = false;
     app.sync_agents(&ctx);

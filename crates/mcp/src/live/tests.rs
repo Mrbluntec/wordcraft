@@ -48,7 +48,7 @@ impl Drop for Folder {
 fn config(dir: &Folder, allowed: fn(bool) -> bool) -> LiveConfig {
     let mut cfg = LiveConfig::new(dir.sub("settings"));
     cfg.allowed = allowed;
-    cfg.default_folder = Some(dir.0.join("Agents").join("MOGA Texto"));
+    cfg.default_folder = Some(dir.0.join("Agents").join("MOGA-Texto"));
     cfg.when_closed = Some(WhenAppClosed::Error);
     cfg
 }
@@ -273,7 +273,7 @@ fn the_agent_settings_come_from_the_apps_config_file() {
     let mut live = Live::new(config(&dir, |_| true));
     let folders = live.agent_folders().unwrap();
     assert_eq!(folders["read_folder"], json!("/in"));
-    assert!(folders["write_folder"].as_str().is_some_and(|f| f.ends_with("MOGA Texto")), "{folders}");
+    assert!(folders["write_folder"].as_str().is_some_and(|f| f.ends_with("MOGA-Texto")), "{folders}");
 }
 
 /// Before the first call, `agent_folders` names the folders the next call will work in: with the

@@ -330,7 +330,7 @@
 	{selected} of {chars} characters (no spaces)	{selected} de {chars} caracteres (sin espacios)
 	{status} (not compared: {items})	{status} (sin comparar: {items})
 	A custom-word dictionary file (.dic or plain text) used in conjunction with the main dictionary. Empty uses custom-dictionary.txt.	Un archivo de diccionario de palabras propias (.dic o texto sin formato) que se usa junto con el diccionario principal. Si se deja vacío, se usa custom-dictionary.txt.
-	AI apps on this computer connect through `wordcraft-cli mcp` given MOGA Texto's agent folders as its roots (Documents/ArtCraft/Agents/MOGA Texto, unless MOGA Texto's settings file names others), and open and save files only there.	Las aplicaciones de IA de este ordenador se conectan mediante `wordcraft-cli mcp`, con las carpetas de agentes de MOGA Texto como raíces (Documents/ArtCraft/Agents/MOGA Texto, salvo que el archivo de ajustes de MOGA Texto indique otras), y solo abren y guardan archivos ahí.
+	AI apps on this computer connect through `wordcraft-cli mcp` given MOGA Texto's agent folders as its roots (Documents/ArtCraft/Agents/MOGA-Texto, unless MOGA Texto's settings file names others), and open and save files only there.	Las aplicaciones de IA de este ordenador se conectan mediante `wordcraft-cli mcp`, con las carpetas de agentes de MOGA Texto como raíces (Documents/ArtCraft/Agents/MOGA-Texto, salvo que el archivo de ajustes de MOGA Texto indique otras), y solo abren y guardan archivos ahí.
 	Couldn't show the app chooser ({error}). Use Save As instead.	No se pudo mostrar el selector de aplicaciones ({error}). Usa Guardar como.
 
 # Textos que craft-i18n trae en «usted», pasados a «tú».

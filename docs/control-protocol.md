@@ -95,7 +95,7 @@ The client checks `serverProof` before it sends its own `proof`; both are HMAC-S
 two nonces, keyed by the token (`craft::automation::security`).
 
 Everything that comes through the agent link reads and writes files only in the agent folders
-(`Documents/ArtCraft/Agents/MOGA Texto` unless `integrations.readRoot` and `integrations.writeRoot`
+(`Documents/ArtCraft/Agents/MOGA-Texto` unless `integrations.readRoot` and `integrations.writeRoot`
 name others): the requests, the screenshots they save, and the frames that play the clicks and keys
 an agent sends, with the commands those keys fire. What the person does in the window is not
 confined. `ui.inspect` reports the link as `agentLink`: `port`, `launchFlags` (a `--control` server
