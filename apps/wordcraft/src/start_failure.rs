@@ -19,7 +19,9 @@
 pub(crate) fn message(error: &eframe::Error) -> String {
     match error {
         eframe::Error::AppCreation(_) => format!("MOGA Texto could not start: {error}"),
-        eframe::Error::Winit(_) | eframe::Error::WinitEventLoop(_) => format!("MOGA Texto's window could not start or stopped with an error: {error}"),
+        eframe::Error::Winit(_) | eframe::Error::WinitEventLoop(_) => {
+            format!("MOGA Texto's window could not start or stopped with an error: {error}")
+        }
         _ => format!(
             "MOGA Texto's window could not start or stopped with an error: {error}\n\nIf this keeps happening, updating the graphics driver often fixes it."
         ),

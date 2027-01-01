@@ -15,5 +15,5 @@ pub fn parse(bytes: &[u8]) -> Result<crate::model::Flow, String> {
 }
 
 pub fn export(doc: &Document) -> Result<String, String> {
-    Ok(craft_rtf::doc::export(&to_shared(doc)?))
+    Ok(craft_rtf::doc::export_with_generator(&to_shared(doc)?, "MOGA Texto"))
 }

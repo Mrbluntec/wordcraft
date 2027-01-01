@@ -79,15 +79,22 @@ pub fn read_xml(bytes: &[u8]) -> Result<wordcraft_doc::Document, DocxError> {
     from_shared_model(shared)
 }
 
+/// Files name this app, not the shared writer's default, as the application that wrote them.
+fn name_application() {
+    craft_docx::set_application_name("MOGA Texto");
+}
+
 /// Write a document as `.docx`.
 pub fn write(doc: &wordcraft_doc::Document) -> Result<Vec<u8>, DocxError> {
     let shared = to_shared_model(doc)?;
+    name_application();
     craft_docx::write(&shared)
 }
 
 /// Write a document with a specific package flavor.
 pub fn write_as(doc: &wordcraft_doc::Document, flavor: Flavor) -> Result<Vec<u8>, DocxError> {
     let shared = to_shared_model(doc)?;
+    name_application();
     craft_docx::write_as(&shared, flavor)
 }
 
@@ -95,18 +102,21 @@ pub fn write_as(doc: &wordcraft_doc::Document, flavor: Flavor) -> Result<Vec<u8>
 pub fn write_as_flattening_radios(doc: &wordcraft_doc::Document, flavor: Flavor) -> Result<Vec<u8>, DocxError> {
     let shared = to_shared_model(doc)?;
     let options = craft_docx::WriteOptions { flatten_radio_controls: true, ..Default::default() };
+    name_application();
     craft_docx::write_as_with_options(&shared, flavor, options)
 }
 
 /// Write a document as a Flat OPC XML file.
 pub fn write_flat(doc: &wordcraft_doc::Document) -> Result<Vec<u8>, DocxError> {
     let shared = to_shared_model(doc)?;
+    name_application();
     craft_docx::write_flat(&shared)
 }
 
 /// Write a document as Word 2003 XML.
 pub fn write_wordml2003(doc: &wordcraft_doc::Document) -> Result<Vec<u8>, DocxError> {
     let shared = to_shared_model(doc)?;
+    name_application();
     craft_docx::write_wordml2003(&shared)
 }
 
